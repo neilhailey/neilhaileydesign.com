@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neil Hailey Design — 3D printable fidgets, toys &amp; design tools</title>
+<meta name="description" content="3D modeling portfolio of Neil Hailey: spiral passthrough fidgets, gyroscopic toys, topography maps, and free browser tools for designing your own printable fidgets.">
+<meta property="og:title" content="Neil Hailey Design">
+<meta property="og:description" content="Print-in-place fidgets, spiral passthroughs and free design tools.">
+<meta property="og:image" content="https://neilhaileydesign.com/img/models/rocket-v2.jpg">
+<meta property="og:url" content="https://neilhaileydesign.com/">
+<link rel="canonical" href="https://neilhaileydesign.com/">
+<link rel="icon" href="img/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+:root{--ink:#1b1a24;--muted:#5f5d70;--line:#e7e4ee;--bg:#faf8f4;--card:#fff;--accent:#ff5a36;--accent2:#6a43e6;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.4px;text-decoration:none;font-size:18px}
+.brand img{width:34px;height:34px;border-radius:50%}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;font-weight:550}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+/* hero */
+.hero{padding:76px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-2.2px;margin:14px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--muted);max-width:560px;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover;box-shadow:0 10px 30px #1b1a2414}
+.mosaic img:nth-child(2){margin-top:34px}.mosaic img:nth-child(3){margin-top:-34px}
+/* sections */
+section{padding:64px 0}
+h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.1;margin:8px 0 12px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 36px}
+/* tools */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 18px 40px #1b1a241a}
+.tool .shot{aspect-ratio:16/10;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line);background:#eee}
+.tool .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tool h3{margin:0;font-size:24px;letter-spacing:-.6px}
+.tool p{margin:0;color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f1eefb;color:var(--accent2)}
+.launch{margin-top:auto;padding-top:12px;font-weight:700;color:var(--accent)}
+.free{font-size:12px;font-weight:700;background:#e9f9ef;color:#178a45;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:8px}
+/* gallery */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.model{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none}
+.model img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .35s}
+.model:hover img{transform:scale(1.04)}
+.model div{padding:14px 16px 16px}
+.model b{display:block;font-size:16px;letter-spacing:-.2px}
+.model small{color:var(--muted);font-size:13.5px}
+.model[hidden]{display:none}
+/* about */
+.about{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px}
+.about img{width:240px;height:240px;border-radius:50%;object-fit:cover}
+.about p{color:var(--muted);margin:0 0 14px}
+.stats{display:flex;gap:36px;margin-top:20px}
+.stats b{display:block;font-size:30px;letter-spacing:-1px;color:var(--ink)}
+.stats span{font-size:13px;color:var(--muted)}
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
+@media(max-width:860px){
+ .hero .wrap,.tools,.about{grid-template-columns:1fr}
+ .hero{padding:44px 0 24px}
+ .about{padding:28px;text-align:center}.about img{margin:0 auto;width:160px;height:160px}.stats{justify-content:center}
+ nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="/"><img src="img/avatar.jpg" alt="">Neil Hailey Design</a>
+  <ul><li><a href="#tools">Tools</a></li><li><a href="#designs">Designs</a></li><li><a href="#about">About</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">3D modeling &amp; printable mechanisms</span>
+    <h1>Fidgets that feel <em>impossible</em>.</h1>
+    <p class="lead">I design print-in-place toys, spiral passthrough fidgets and satisfying rolling mechanisms — and build free browser tools so you can design your own.</p>
+    <div class="btns">
+      <a class="btn solid" href="#tools">Try the design tools →</a>
+      <a class="btn" href="#designs">See my designs</a>
+    </div>
+  </div>
+  <div class="mosaic">
+    <img src="img/models/rocket-v2.jpg" alt="Rocket spiral passthrough fidgets in three colours">
+    <img src="img/models/lighthouse.jpg" alt="Lighthouse spiral passthrough fidget">
+    <img src="img/models/avocado.jpg" alt="Avocado gyroscopic fidget">
+    <img src="img/models/snowman.jpg" alt="Snowman spiral passthrough fidget">
+  </div>
+</div></header>
+
+<section id="tools"><div class="wrap">
+  <span class="eyebrow">Studio tools</span>
+  <h2>Design your own fidget, right in the browser</h2>
+  <p class="sub">No install, no account. Everything runs on your computer — shape it, check it, and download a print-ready file for your slicer.</p>
+  <div class="tools">
+    <a class="tool" href="/fidget-studio/">
+      <img class="shot" src="img/fidget-studio.jpg" alt="Fidget Studio screenshot">
+      <div class="body">
+        <h3>Fidget Studio <span class="free">Free</span></h3>
+        <p>Make captive-ring fidget stars, hearts and custom shapes that print in place — the rings spin but can never fall out.</p>
+        <div class="tags"><span>Print-in-place</span><span>Stars &amp; hearts</span><span>STL / 3MF</span></div>
+        <span class="launch">Open Fidget Studio →</span>
+      </div>
+    </a>
+    <a class="tool" href="/spiral-studio/">
+      <img class="shot" src="img/spiral-studio.jpg" alt="Spiral Studio screenshot">
+      <div class="body">
+        <h3>Spiral Studio <span class="free">Free</span></h3>
+        <p>Generate spiral passthrough fidgets from presets or your own STL, with built-in print checks for overhangs, walls and fit.</p>
+        <div class="tags"><span>Support-free</span><span>Import STL</span><span>Batch sizes</span></div>
+        <span class="launch">Open Spiral Studio →</span>
+      </div>
+    </a>
+  </div>
+</div></section>
+
+<section id="designs"><div class="wrap">
+  <span class="eyebrow">Portfolio</span>
+  <h2>Selected designs</h2>
+  <p class="sub">Every model is designed for FDM printing — most with no supports, many fully print-in-place.</p>
+  <div class="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="spiral">Spiral passthroughs</button>
+    <button data-f="gyro">Gyro &amp; rolling</button>
+    <button data-f="decor">Maps &amp; decor</button>
+  </div>
+  <div class="grid" id="grid">
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6966901" target="_blank" rel="noopener"><img loading="lazy" src="img/models/rocket-v2.jpg" alt=""><div><b>Rocket Passthrough V2</b><small>Spiral passthrough fidget</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6966752" target="_blank" rel="noopener"><img loading="lazy" src="img/models/traffic-cone.jpg" alt=""><div><b>Traffic Cone</b><small>Spiral passthrough fidget</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6915052" target="_blank" rel="noopener"><img loading="lazy" src="img/models/lighthouse.jpg" alt=""><div><b>Lighthouse Vortex</b><small>Spiral passthrough fidget</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6936684" target="_blank" rel="noopener"><img loading="lazy" src="img/models/boba-buddy.jpg" alt=""><div><b>Boba Buddy</b><small>Bubble tea fidget toy</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6935696" target="_blank" rel="noopener"><img loading="lazy" src="img/models/dodecagonal-pyramid.jpg" alt=""><div><b>Dodecagonal Pyramid</b><small>Impossible passthrough</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6876837" target="_blank" rel="noopener"><img loading="lazy" src="img/models/snowman.jpg" alt=""><div><b>Snowman</b><small>Spiral passthrough fidget</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6936659" target="_blank" rel="noopener"><img loading="lazy" src="img/models/bottle.jpg" alt=""><div><b>Impossible Bottle</b><small>No supports needed</small></div></a>
+    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6900678" target="_blank" rel="noopener"><img loading="lazy" src="img/models/square-pyramid.jpg" alt=""><div><b>Square Pyramid</b><small>Spiral passthrough fidget</small></div></a>
+    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/queen.jpg" alt=""><div><b>The Queen</b><small>Spiral passthrough fidget</small></div></div>
+    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/tallboi.jpg" alt=""><div><b>Tallboi</b><small>Spiral passthrough fidget</small></div></div>
+    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/hexagonal-pyramid.jpg" alt=""><div><b>Hexagonal Pyramid</b><small>Impossible passthrough</small></div></div>
+    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/jack-o-lantern.jpg" alt=""><div><b>Jack-o'-lantern</b><small>Spiral passthrough fidget</small></div></div>
+    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/falcon-rocket.jpg" alt=""><div><b>Falcon Rocket</b><small>Spiral passthrough fidget</small></div></div>
+    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6913769" target="_blank" rel="noopener"><img loading="lazy" src="img/models/avocado.jpg" alt=""><div><b>GyrAvo</b><small>Avocado gyroscopic fidget</small></div></a>
+    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6909055" target="_blank" rel="noopener"><img loading="lazy" src="img/models/octocon.jpg" alt=""><div><b>Octocon</b><small>Geometric 3D puzzle game</small></div></a>
+    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6909055" target="_blank" rel="noopener"><img loading="lazy" src="img/models/octocon-hand.jpg" alt=""><div><b>Octocon in hand</b><small>Rolling puzzle mechanism</small></div></a>
+    <div class="model" data-c="decor"><img loading="lazy" src="img/models/paris-map.jpg" alt=""><div><b>Paris Cityscape</b><small>Multi-colour topography map</small></div></div>
+    <div class="model" data-c="decor"><img loading="lazy" src="img/models/usa-map.jpg" alt=""><div><b>USA Topography</b><small>Multi-colour relief map</small></div></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="about">
+    <img src="img/avatar.jpg" alt="Neil Hailey">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2>Hi, I'm Neil.</h2>
+      <p>I'm a 3D designer obsessed with mechanisms that make people say “wait, how does that work?” — spiral passthroughs, gyroscopic rings, rolling sphericons and print-in-place toys.</p>
+      <p>Every design is tested on real printers and tuned so it prints cleanly without supports. The tools on this site turn what I've learned into something anyone can use.</p>
+      <div class="stats">
+        <div><b>30+</b><span>published models</span></div>
+        <div><b>2</b><span>free design tools</span></div>
+        <div><b>0</b><span>supports needed</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Neil Hailey Design</span>
+  <span>
+    <a href="/fidget-studio/">Fidget Studio</a>
+    <a href="/spiral-studio/">Spiral Studio</a>
+    <!-- Add your profiles here, e.g. <a href="https://www.thingiverse.com/YOURNAME/designs">Thingiverse</a> -->
+  </span>
+</div></footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#grid .model').forEach(m=>m.hidden=!(b.dataset.f==='all'||m.dataset.c===b.dataset.f));
+});
+</script>
+</body>
+</html>
