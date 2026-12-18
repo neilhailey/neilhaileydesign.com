@@ -514,7 +514,7 @@
    "added": "2025-04",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/apple-touch-icon.png",
+   "image": "/img/library/_placeholder.jpg",
    "formats": [
     "3mf",
     "stl"
@@ -597,7 +597,7 @@
    "added": "2025-02",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/apple-touch-icon.png",
+   "image": "/img/library/_placeholder.jpg",
    "formats": [
     "stl"
    ],
@@ -638,7 +638,7 @@
    "added": "2025-02",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/apple-touch-icon.png",
+   "image": "/img/library/_placeholder.jpg",
    "formats": [
     "stl"
    ],

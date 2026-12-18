@@ -246,7 +246,7 @@ fetch('/library.json').then(r=>r.json()).then(lib=>{
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
   const month=new Date().toISOString().slice(0,7)
   // Newest first, but take one model per category in turn so the preview shows the range
-  const byCat={};for(const m of [...lib.models].sort((a,b)=>(b.added||'').localeCompare(a.added||''))){if(m.image.includes('apple-touch'))continue;(byCat[m.category]||=[]).push(m)}
+  const byCat={};for(const m of [...lib.models].sort((a,b)=>(b.added||'').localeCompare(a.added||''))){if(m.image.includes('_placeholder'))continue;(byCat[m.category]||=[]).push(m)}
   const list=[];for(let i=0;list.length<lib.models.length&&i<40;i++)for(const c of Object.keys(byCat))if(byCat[c][i])list.push(byCat[c][i])
   document.getElementById('mcount').textContent=lib.models.length
   document.getElementById('mgrid').innerHTML=list.slice(0,12).map(m=>`<a class="model" href="/patreon/?src=home-${m.id}"><img loading="lazy" src="${m.image}" alt=""><span class="lock">🔒 Members</span>${(m.added||'')>=month?'<span class="new">New</span>':''}<div><b>${esc(m.title)}</b><small>${esc(m.category)}</small></div></a>`).join('')
