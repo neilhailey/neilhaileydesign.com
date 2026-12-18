@@ -6,7 +6,7 @@ const svg=body=>'<svg viewBox="0 0 24 24">'+body+'</svg>'
 for(let [id,d] of Object.entries({guide:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',download:'M12 3V15M7 10L12 15 17 10M3 15V20H21V15',draw:'M4 15L16 3Q18 1 21 5L8 19 3 20Z M14 5L18 9M12 21H22',upload:'M12 16V3M6 9L12 3 18 9M3 15V21H21V15',reset:'M4 4V10H10M4 10A8 8 0 1 1 5 17',play:'M7 4.5V19.5L19 12Z',angle:'M12 2L22 7.5V17L12 22 2 17V7.5ZM2 7.5L12 13 22 7.5M12 13V22',topview:'M4 4H20V20H4Z',minus:'M5 12H19',plus:'M5 12H19M12 5V19',fit:'M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15'}))$(id).insertAdjacentHTML('afterbegin',svg('<path d="'+d+'"/>'))
 const poly=(p,r)=>'<polygon points="'+p.map(([x,y])=>[12+x*r,12-y*r].join(',')).join(' ')+'"/>'
 $('logo').innerHTML=svg([11,7.5,4].map(r=>poly(outline('Star',8,29),r)).join(''))
-let shape='Star',custom,parts,palette=0,tilt=.60,turn=.18,zoom=1,travel=0,playing=false,phase=0,blend=0,last=0,dragging=false
+let shape='Star',custom,parts,palette=0,tilt=.60,turn=.18,zoom=1,travel=0,playing=false,phase=0,blend=0,last=0,dragging=false,auto=true,grab=null,Z=[],V=[],view=1
 const defaults={size:120,n:8,rings:16,height:14,depth:23,gap:.45}
 let v={...defaults}
 function showGroup(key){
@@ -47,6 +47,7 @@ function render(){
  let w=canvas.clientWidth,h=canvas.clientHeight,lift=blend*2*travel*Math.max(0,(parts?.length||1)-1)*Math.sin(tilt)/v.size
  let scale=Math.min(w*.81,h*.64/(Math.max(.83,Math.cos(tilt))+lift))/v.size*zoom
  if(w<560)scale=Math.min(w*.84,h*.58/(1+lift))/v.size*zoom
+ view=scale
  motion()
  group.rotation.set(-tilt,0,turn)
  if(renderer){
@@ -71,6 +72,7 @@ function update(){
  parts=result.parts
  // Each ring flares at mid-height, so it slides until its flare meets the taper of the next ring.
  travel=parts?v.gap*v.height/(2*(result.lock+v.gap)):0
+ if(Z.length!=(parts?.length||0)){Z=Array((parts?.length||0)).fill(0);V=Z.map(()=>0);grab=null}
  $('download').disabled=!parts
  if(!parts&&playing)play(false)
  
@@ -103,19 +105,51 @@ function update(){
  })
  render()
 }
-function status(){return playing?'Push the center: each ring slides about '+travel.toFixed(1)+' mm, then catches the next':'Drag to rotate   ·   Scroll to zoom'}
-// Push the center up, then through to the other side. A ring k steps from the center rises once the ring inside it has travelled k steps.
-function motion(){
- let n=group.children.length,f=Math.sin(phase*2*Math.PI),D=blend*travel*(n-1)*Math.max(-1,Math.min(1,1.3*f))
- group.children.forEach((m,j)=>{let k=n-1-j;m.position.z=-v.height/2+(D>0?Math.max(0,D-k*travel):Math.min(0,D+k*travel))})
+function status(){return playing?(auto?'Drag a ring up or down, or tap it to press it':'Each ring slides '+travel.toFixed(1)+' mm, then catches the next one'):'Drag to rotate   ·   Scroll to zoom'}
+function motion(){group.children.forEach((m,j)=>m.position.z=-v.height/2+blend*(Z[j]||0))}
+// Ring 0 is the outer ring, held in the hand. Neighbouring rings can be at most `travel` apart before their flares catch.
+function catches(fixed){
+ let n=Z.length
+ for(let pass=0;pass<n+4;pass++)for(let j=0;j+1<n;j++){
+ let d=Z[j+1]-Z[j],over=Math.abs(d)-travel
+ if(over<=0)continue
+ let a=fixed(j),b=fixed(j+1),s=Math.sign(d)*over
+ if(a&&b)continue
+ if(a)Z[j+1]-=s;else if(b)Z[j]+=s;else{Z[j]+=s/2;Z[j+1]-=s/2}
+ }
+}
+function step(dt){
+ let n=Z.length,old=Z.slice(),g=grab?.j
+ for(let j=0;j<n;j++){
+ if(j==g){Z[j]=grab.target;continue}
+ if(j==0&&g!=null){V[j]=0;continue}
+ // Gravity and friction settle each ring back to flat, with a little bounce.
+ V[j]+=(-55*Z[j]-6.5*V[j])*dt;Z[j]+=V[j]*dt
+ }
+ catches(j=>j==g||(j==0&&g!=null&&g!=0))
+ for(let j=0;j<n;j++)V[j]=j==g?0:(Z[j]-old[j])/dt
+}
+function demo(){
+ let n=Z.length,f=Math.sin(phase*2*Math.PI),D=travel*(n-1)*Math.max(-1,Math.min(1,1.3*f))
+ Z.forEach((_,j)=>{let k=n-1-j;Z[j]=D>0?Math.max(0,D-k*travel):Math.min(0,D+k*travel);V[j]=0})
 }
 function tick(t){
- let dt=Math.min(.05,(t-(last||t))/1000);last=t
+ let dt=Math.min(.033,(t-(last||t))/1000);last=t
  blend=playing?Math.min(1,blend+dt*1.5):Math.max(0,blend-dt*2)
- if(playing||blend>0){phase=(phase+dt/6)%1;if(!dragging&&tilt)turn+=dt*.25}
- if(!playing&&blend==0)phase=0
+ if(playing&&auto){phase=(phase+dt/6)%1;demo();if(!dragging&&tilt)turn+=dt*.25}
+ else if(dt>0)for(let i=0;i<4;i++)step(dt/4)
+ if(!playing&&blend==0){phase=0;auto=true;Z.fill(0);V.fill(0)}
  render()
  if(playing||blend>0)requestAnimationFrame(tick);else last=0
+}
+let ray=new T.Raycaster()
+function pick(e){
+ if(!renderer||!playing||!parts)return
+ let b=canvas.getBoundingClientRect()
+ group.updateMatrixWorld(true)
+ ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),camera)
+ let hit=ray.intersectObjects(group.children,false)[0]
+ return hit&&group.children.indexOf(hit.object)
 }
 function play(on=!playing){
  if(on&&!parts)return
@@ -133,9 +167,27 @@ $('topview').onclick=()=>{play(false);mode(true)}
 function magnify(f){zoom=Math.max(.35,Math.min(5,zoom*f));render()}
 $('plus').onclick=()=>magnify(1.2);$('minus').onclick=()=>magnify(1/1.2)
 canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);dragging=true}
-canvas.onpointerup=canvas.onpointercancel=()=>dragging=false
-canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){turn+=e.movementX*.009;tilt=Math.min(Math.PI,Math.max(0,tilt+e.movementY*.009));buttons();render()}}
+canvas.onpointerdown=e=>{
+ canvas.setPointerCapture(e.pointerId);dragging=true
+ let j=pick(e)
+ if(j==null||j<0)return
+ if(auto){auto=false;$('status').textContent=status()}
+ grab={j,y:e.clientY,x:e.clientX,z:Z[j],target:Z[j],time:performance.now(),moved:false}
+}
+canvas.onpointerup=canvas.onpointercancel=e=>{
+ dragging=false
+ // A quick tap presses the ring down, like a fingertip push.
+ if(grab&&!grab.moved&&performance.now()-grab.time<300&&e.type=='pointerup'){let j=grab.j;grab=null;V[j]-=Math.max(60,travel*45);if(j==0)V.forEach((_,k)=>V[k]-=30)}
+ grab=null
+}
+canvas.onpointermove=e=>{
+ if(grab){
+ let dy=grab.y-e.clientY;if(Math.hypot(dy,e.clientX-grab.x)>5)grab.moved=true
+ let lim=grab.j?grab.j*travel:2*travel
+ grab.target=Math.max(-lim,Math.min(lim,grab.z+dy/(view*Math.max(.3,Math.sin(tilt)))))
+ return
+ }
+ if(canvas.hasPointerCapture(e.pointerId)){turn+=e.movementX*.009;tilt=Math.min(Math.PI,Math.max(0,tilt+e.movementY*.009));buttons();render()}}
 $('reset').onclick=()=>{play(false);showGroup('Classic');v={...defaults};shape='Star';palette=0;mode();update()}
 $('guide').onclick=()=>$('help').showModal()
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(parts)],{type:'model/stl'}));a.download='Fidget-'+shape+'-'+parts.length+'rings-'+v.size+'mm.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
