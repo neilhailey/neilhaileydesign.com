@@ -2,6 +2,11 @@ import {groups,controls} from './presets.mjs'
 import * as T from './three.module.js'
 import {outline,trace,model,stl} from './model.mjs'
 const $=id=>document.getElementById(id)
+// Membership: on neilhaileydesign.com, ask the members service. Anywhere else (local copy) everything is unlocked.
+let me={loggedIn:false,plan:'local',features:{premiumTools:true,commercial:true}},site
+try{site=await import('/js/membership.js');me=await site.membership()}catch{}
+const premium=()=>!!me.features.premiumTools
+const FREE_GROUP='Classic'
 const svg=body=>'<svg viewBox="0 0 24 24">'+body+'</svg>'
 for(let [id,d] of Object.entries({guide:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',download:'M12 3V15M7 10L12 15 17 10M3 15V20H21V15',draw:'M4 15L16 3Q18 1 21 5L8 19 3 20Z M14 5L18 9M12 21H22',upload:'M12 16V3M6 9L12 3 18 9M3 15V21H21V15',reset:'M4 4V10H10M4 10A8 8 0 1 1 5 17',play:'M7 4.5V19.5L19 12Z',angle:'M12 2L22 7.5V17L12 22 2 17V7.5ZM2 7.5L12 13 22 7.5M12 13V22',topview:'M4 4H20V20H4Z',minus:'M5 12H19',plus:'M5 12H19M12 5V19',fit:'M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15'}))$(id).insertAdjacentHTML('afterbegin',svg('<path d="'+d+'"/>'))
 const poly=(p,r)=>'<polygon points="'+p.map(([x,y])=>[12+x*r,12-y*r].join(',')).join(' ')+'"/>'
@@ -10,15 +15,15 @@ let shape='Star',custom,parts,palette=0,tilt=.60,turn=.18,zoom=1,travel=0,playin
 const defaults={size:120,n:8,rings:16,height:14,depth:23,gap:.45}
 let v={...defaults}
 function showGroup(key){
- for(let b of $('groups').children)b.classList.toggle('active',b.textContent===key)
+ for(let b of $('groups').children)b.classList.toggle('active',b.dataset.group===key)
  for(let b of $('shapes').children)b.hidden=!groups[key].includes(b.textContent)
 }
 for(let key in groups){
- let tab=document.createElement('button');tab.textContent=key;tab.onclick=()=>showGroup(key);$('groups').append(tab)
+ let tab=document.createElement('button');tab.textContent=key;tab.dataset.group=key;if(key!=FREE_GROUP&&!premium())tab.textContent=key+' 🔒';tab.onclick=()=>showGroup(key);$('groups').append(tab)
  for(let name of groups[key]){
  let b=document.createElement('button'),n=controls[name]?.[1]||8
  b.innerHTML=svg(poly(outline(name,name=='Star'?5:n,48),9.6))+name
- b.onclick=()=>{shape=name;v.n=n;update()};$('shapes').append(b)
+ b.onclick=()=>{if(key!=FREE_GROUP&&!premium())return unlock(name+' is a member shape.');shape=name;v.n=n;update()};$('shapes').append(b)
  }
 }
 showGroup('Classic')
@@ -190,10 +195,11 @@ canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){turn+=e.movementX*.009;tilt=Math.min(Math.PI,Math.max(0,tilt+e.movementY*.009));buttons();render()}}
 $('reset').onclick=()=>{play(false);showGroup('Classic');v={...defaults};shape='Star';palette=0;mode();update()}
 $('guide').onclick=()=>$('help').showModal()
-$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(parts)],{type:'model/stl'}));a.download='Fidget-'+shape+'-'+parts.length+'rings-'+v.size+'mm.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>{let biz=me.features.commercial,header=biz?'Neil Hailey Design - commercial license: '+(me.name||'member'):'Neil Hailey Design - personal use only, no selling'
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(parts,header)],{type:'model/stl'}));a.download='Fidget-'+shape+'-'+parts.length+'rings-'+v.size+'mm'+(biz?'':'-personal-use')+'.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 let pad=$('pad'),c=pad.getContext('2d'),points=[]
 function clear(){points=[];c.clearRect(0,0,420,420);c.fillStyle='#b5adce';c.fillRect(206,209,9,2);c.fillRect(209,206,2,9);$('error').textContent=''}
-$('draw').onclick=()=>{clear();$('editor').showModal()}
+$('draw').onclick=()=>{if(!premium())return unlock('Drawing your own shape is a member feature.');clear();$('editor').showModal()}
 function add(p){let a=points.at(-1)||p,n=Math.ceil(Math.hypot(a[0]-p[0],a[1]-p[1]));for(let i=1;i<n;i++)points.push(a.map((x,k)=>x+(p[k]-x)*i/n));points.push(p);c.lineTo(...p);c.stroke()}
 function pos(e){let b=pad.getBoundingClientRect();return [(e.clientX-b.left)*420/b.width,(e.clientY-b.top)*420/b.height]}
 pad.onpointerdown=e=>{clear();pad.setPointerCapture(e.pointerId);c.beginPath();c.strokeStyle='#7044e8';c.lineWidth=3;add(pos(e))}
@@ -201,7 +207,7 @@ pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))add(pos(e))}
 function use(pts){let p=trace(pts);if(!model(p,250,32,.45,2).limit)throw Error('Try a simpler, broader silhouette.');custom=p;shape='Custom';update()}
 $('apply').onclick=()=>{try{if(points.length<60)throw Error('Draw a larger loop.');add(points[0]);use(points);$('editor').close()}catch(e){$('error').textContent=e.message}}
 $('upload').title='Upload a single silhouette on a plain or transparent background. Holes and folds are simplified.'
-$('upload').onclick=()=>$('file').click()
+$('upload').onclick=()=>premium()?$('file').click():unlock('Turning an image into a fidget is a member feature.')
 $('file').onchange=async e=>{
  let file=e.target.files[0];if(!file)return;e.target.value=''
  try{
@@ -212,4 +218,12 @@ $('file').onchange=async e=>{
  use(pts)
  }catch{alert('Choose a PNG, JPEG or WebP with one clear silhouette on a plain or transparent background.')}
 }
+function unlock(why){
+ $('unlock-why').textContent=why
+ $('unlock-login').href=site?site.loginUrl():'/api/login'
+ $('unlock-login').hidden=me.loggedIn
+ $('unlock').showModal()
+}
+if(site){let b=site.badge(me);b.style.marginLeft='auto';$('guide').style.marginLeft='0';$('guide').before(b)}
+$('license-note').textContent=me.features.commercial?'Your membership includes a commercial license: you may sell prints of designs made here.':'Free downloads are for personal use. Selling prints needs a Seller membership.'
 update();new ResizeObserver(render).observe(canvas)

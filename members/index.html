@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Members library · Neil Hailey Design</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/apple-touch-icon.png">
+<style>
+:root{--ink:#1b1a24;--muted:#5f5d70;--line:#e7e4ee;--bg:#faf8f4;--accent:#ff5a36;--accent2:#6a43e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:inherit}img{max-width:100%;display:block}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line);background:#fff}nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;text-decoration:none;font-size:18px}.brand img{width:34px;height:34px;border-radius:50%}
+#who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:650;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}.btn.small{padding:7px 13px;font-size:13px}
+header{padding:44px 0 18px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 6px}
+.banner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin:18px 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner b{font-size:17px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tools button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+.tools button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:16px;letter-spacing:-.2px}.card small{color:var(--muted)}
+.card .dl{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.lock{font-size:13px;color:var(--muted)}
+.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#f1eefb;color:var(--accent2);align-self:flex-start}
+#license{display:none;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:30px;margin:10px 0 40px}
+#license h2{margin:0 0 8px}#license p{margin:6px 0;color:var(--muted)}
+@media print{nav,header,.banner,.tools,.grid,#printbtn{display:none!important}#license{display:block!important;border:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="/"><img src="/img/avatar.jpg" alt="">Neil Hailey Design</a><div id="who"></div></div></nav>
+<header class="wrap">
+<h1>Members library</h1>
+<p class="sub" id="lead">Every model, ready to download. New drops land on the 1st of each month.</p>
+<div class="banner" id="banner" hidden></div>
+</header>
+<main class="wrap">
+<div class="tools" id="filters"></div>
+<div class="grid" id="grid"></div>
+<section id="license">
+<h2>Commercial license</h2>
+<p><b id="lic-name"></b> holds a <b id="lic-plan"></b> membership with Neil Hailey Design, checked with Patreon on <b id="lic-date"></b>.</p>
+<p>While this membership is active, the holder may sell physical 3D prints of any model in the Neil Hailey Design members library<span id="lic-limit"></span>. Selling, sharing or re-uploading the digital files is not allowed. Please credit "Design by Neil Hailey Design" on listings.</p>
+<button class="btn small" id="printbtn" onclick="print()">Print or save as PDF</button>
+</section>
+</main>
+<script type="module">
+import { membership, PLAN_NAMES, loginUrl, JOIN_URL } from '/js/membership.js'
+const $ = id => document.getElementById(id)
+const RANK = { none: 0, public: 0, free: 1, maker: 2, seller: 3, legacy: 3, farm: 4 }
+const [me, lib] = await Promise.all([membership(), fetch('/library.json').then(r => r.json())])
+const params = new URLSearchParams(location.search)
+
+$('who').innerHTML = me.loggedIn
+  ? `<span>${escape(me.name)} · <b>${PLAN_NAMES[me.plan] || me.plan}</b></span><a class="btn small" href="/api/logout">Log out</a>`
+  : `<a class="btn small solid" href="${loginUrl()}">Log in with Patreon</a>`
+
+function escape(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) }
+
+const banner = $('banner')
+if (!me.loggedIn) {
+  banner.hidden = false
+  banner.innerHTML = `<div><b>Members, log in with your Patreon account.</b><br><span class="lock">Not a member yet? Join to unlock every download, the design tools and a license to sell prints.</span></div><div style="display:flex;gap:8px"><a class="btn solid" href="${loginUrl()}">Log in with Patreon</a><a class="btn" href="${JOIN_URL}">Join</a></div>`
+} else if (RANK[me.plan] < RANK.maker) {
+  banner.hidden = false
+  banner.innerHTML = `<div><b>Your Patreon account isn't on a paid plan for this library${params.get('need') ? ' yet' : ''}.</b><br><span class="lock">Just joined? It can take a minute for Patreon to confirm. Then log out and back in.</span></div><a class="btn solid" href="${JOIN_URL}">See plans</a>`
+} else if (params.get('need') && RANK[me.plan] < RANK[params.get('need')]) {
+  banner.hidden = false
+  banner.innerHTML = `<div><b>That download needs the ${lib.plans[params.get('need')] || params.get('need')} plan.</b></div><a class="btn solid" href="${JOIN_URL}">Upgrade on Patreon</a>`
+}
+
+if (me.features.commercial) {
+  $('license').style.display = 'block'
+  $('lic-name').textContent = me.name
+  $('lic-plan').textContent = PLAN_NAMES[me.plan] || me.plan
+  $('lic-date').textContent = new Date().toLocaleDateString(undefined, { dateStyle: 'long' })
+  $('lic-limit').textContent = me.features.farm ? ', in any quantity' : ', made by the holder or their own small business'
+}
+
+const cats = ['All', 'Welcome pack', ...new Set(lib.models.map(m => m.category))]
+let filter = 'All'
+for (const c of cats) {
+  const b = document.createElement('button'); b.textContent = c
+  b.onclick = () => { filter = c; draw() }
+  $('filters').append(b)
+}
+function draw() {
+  for (const b of $('filters').children) b.classList.toggle('on', b.textContent === filter)
+  const list = lib.models
+    .filter(m => filter === 'All' || (filter === 'Welcome pack' ? m.welcome : m.category === filter))
+    .sort((a, b) => (b.added || '').localeCompare(a.added || ''))
+  $('grid').innerHTML = list.map(m => {
+    const open = RANK[me.plan] >= RANK[m.plan || 'maker']
+    const files = (m.files || []).map(f => open
+      ? `<a class="btn small solid" href="/files/${f.key}">Download ${escape(f.label)}${f.size ? ' · ' + f.size : ''}</a>`
+      : `<span class="lock">🔒 ${lib.plans[m.plan || 'maker']}</span>`).join('')
+    return `<article class="card"><img src="${m.image}" alt="" loading="lazy"><div class="b">${m.welcome ? '<span class="pill">Welcome pack</span>' : ''}<h3>${escape(m.title)}</h3><small>${escape(m.category)}</small><div class="dl">${files || '<span class="lock">Coming soon</span>'}</div></div></article>`
+  }).join('') || '<p class="lock">Nothing here yet.</p>'
+}
+draw()
+</script>
+</body>
+</html>

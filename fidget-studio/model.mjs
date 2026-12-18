@@ -49,8 +49,10 @@ export function model(path,size,height,gap,rings){
  }
  return {parts,limit,wall:wall*a,lock:bevel*a-gap,rings}
 }
-export function stl(parts){
+export function stl(parts,header=''){
  let count=parts.reduce((s,p)=>s+p.length/9,0),b=new ArrayBuffer(84+50*count),d=new DataView(b),o=84
+ // The 80-byte STL header carries the license note. It must not start with "solid" or readers treat the file as text.
+ for(let i=0;i<Math.min(80,header.length);i++)d.setUint8(i,header.charCodeAt(i)&127)
  d.setUint32(80,count,true)
  for(let p of parts)for(let i=0;i<p.length;i+=9){
  let [x,y,z,u,v,w,l,m,n]=p.subarray(i,i+9)
