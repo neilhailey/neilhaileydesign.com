@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-18",
+  "plans": {
+    "public": "Anyone",
+    "maker": "Maker and up",
+    "seller": "Seller and up",
+    "farm": "Print Farm"
+  },
+  "models": [
+    {
+      "id": "traffic-cone-spiral-passthrough-fidget",
+      "title": "Traffic Cone Spiral Passthrough Fidget",
+      "category": "Spiral passthroughs",
+      "image": "/img/models/traffic-cone.jpg",
+      "added": "2025-03-03",
+      "welcome": true,
+      "plan": "maker",
+      "files": [
+        { "key": "traffic-cone-spiral-passthrough-fidget/traffic-cone-spiral-passthrough-fidget_files.zip", "label": "STL files", "size": "7.8 MB" }
+      ]
+    }
+  ]
+}

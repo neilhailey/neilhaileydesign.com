@@ -1,0 +1,17 @@
+# Cloudflare Pages settings for neilhaileydesign.com. Secrets (Patreon client id/secret, session secret)
+# are NOT here: they are set as encrypted variables in the Cloudflare dashboard.
+name = "neilhaileydesign-com"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-18"
+
+[vars]
+PATREON_CAMPAIGN_ID = "12838005"
+CREATOR_USER_IDS = "142449181"
+
+[[kv_namespaces]]
+binding = "MEMBERS"
+id = "c9ff327508e5429aaf9ac1c66da755cf"
+
+[[r2_buckets]]
+binding = "LIBRARY"
+bucket_name = "nhd-library"
