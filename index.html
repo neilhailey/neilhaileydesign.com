@@ -69,6 +69,17 @@ h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.2px;line-height:1.1;margin:8
 .model b{display:block;font-size:16px;letter-spacing:-.2px}
 .model small{color:var(--muted);font-size:13.5px}
 .model[hidden]{display:none}
+.model{position:relative}.model .pic{display:block;overflow:hidden}
+.get{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.get a{font-size:12.5px;font-weight:700;text-decoration:none;padding:4px 10px;border-radius:999px;background:#e9f9ef;color:#178a45}.get a:hover{background:#178a45;color:#fff}
+.profiles{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}.profiles .btn{padding:9px 16px;font-size:14px}
+.members{background:var(--ink);color:#fff}.members .sub{color:#c9c6d6}.members .eyebrow{color:#ff9a7f}
+.mhead{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;margin-bottom:10px}
+.perks{display:flex;gap:28px;padding-bottom:36px}.perks b{display:block;font-size:28px;letter-spacing:-1px}.perks span{font-size:13px;color:#c9c6d6}
+.locked .model{background:#26242f;border-color:#3a3746;color:#fff}.locked .model small{color:#b3b0c2}
+.locked .model .lock{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;background:#1b1a24cc;color:#fff;padding:4px 10px;border-radius:999px}
+.locked .model .new{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;background:var(--accent);color:#fff;padding:4px 10px;border-radius:999px}
+.btns.center{justify-content:center;margin-top:34px}.members .btn{border-color:#fff;color:#fff}.members .btn.solid{background:var(--accent);border-color:var(--accent)}.btn.big{font-size:17px;padding:15px 28px}
+@media(max-width:860px){.mhead{grid-template-columns:1fr}.perks{padding-bottom:20px}}
 /* about */
 .about{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px}
 .about img{width:240px;height:240px;border-radius:50%;object-fit:cover}
@@ -83,7 +94,7 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
  .hero .wrap,.tools,.about{grid-template-columns:1fr}
  .hero{padding:44px 0 24px}
  .about{padding:28px;text-align:center}.about img{margin:0 auto;width:160px;height:160px}.stats{justify-content:center}
- nav ul{display:none}
+ nav ul li{display:none}nav ul li:last-child{display:block}
 }
 </style>
 </head>
@@ -91,17 +102,17 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
 
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="img/avatar.jpg" alt="">Neil Hailey Design</a>
-  <ul><li><a href="#tools">Tools</a></li><li><a href="#designs">Designs</a></li><li><a href="#about">About</a></li><li><a href="/patreon/" style="color:var(--accent);font-weight:700">Join</a></li></ul>
+  <ul><li><a href="#tools">Tools</a></li><li><a href="#free">Free models</a></li><li><a href="#members">Members</a></li><li><a href="#about">About</a></li><li><a href="/patreon/" style="color:var(--accent);font-weight:700">Join</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
     <span class="eyebrow">3D modeling &amp; printable mechanisms</span>
     <h1>Fidgets that feel <em>impossible</em>.</h1>
-    <p class="lead">I design print-in-place toys, spiral passthrough fidgets and satisfying rolling mechanisms — and build free browser tools so you can design your own.</p>
+    <p class="lead">I design print-in-place toys, spiral passthrough fidgets and satisfying rolling mechanisms. Print the free ones, design your own in the browser, or join for the full library and a license to sell.</p>
     <div class="btns">
       <a class="btn solid" href="#tools">Try the design tools →</a>
-      <a class="btn" href="#designs">See my designs</a>
+      <a class="btn" href="#free">Free models</a>
     </div>
   </div>
   <div class="mosaic">
@@ -115,12 +126,12 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
 <section id="tools"><div class="wrap">
   <span class="eyebrow">Studio tools</span>
   <h2>Design your own fidget, right in the browser</h2>
-  <p class="sub">No install, no account. Everything runs on your computer — shape it, check it, and download a print-ready file for your slicer.</p>
+  <p class="sub">No install. Shape it, check it, and download a print-ready file for your slicer. Free to use, with extra shapes and commercial export for members.</p>
   <div class="tools">
     <a class="tool" href="/fidget-studio/">
       <img class="shot" src="img/fidget-studio.jpg" alt="Fidget Studio screenshot">
       <div class="body">
-        <h3>Fidget Studio <span class="free">Free</span></h3>
+        <h3>Fidget Studio <span class="free">Free to try</span></h3>
         <p>Make captive-ring fidget stars, hearts and custom shapes that print in place — the rings spin but can never fall out.</p>
         <div class="tags"><span>Print-in-place</span><span>Stars &amp; hearts</span><span>STL / 3MF</span></div>
         <span class="launch">Open Fidget Studio →</span>
@@ -138,35 +149,59 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
-<section id="designs"><div class="wrap">
-  <span class="eyebrow">Portfolio</span>
-  <h2>Selected designs</h2>
-  <p class="sub">Every model is designed for FDM printing — most with no supports, many fully print-in-place.</p>
+<section id="free"><div class="wrap">
+  <span class="eyebrow">Free to print</span>
+  <h2>Free models, ready to download</h2>
+  <p class="sub">Grab these free on MakerWorld, Thingiverse or Cults3D. Free models are for personal use. Want to sell prints? That's what a <a href="/patreon/?src=home-free">membership</a> is for.</p>
   <div class="filters">
     <button class="on" data-f="all">All</button>
     <button data-f="spiral">Spiral passthroughs</button>
-    <button data-f="gyro">Gyro &amp; rolling</button>
-    <button data-f="decor">Maps &amp; decor</button>
+    <button data-f="fidget">Fidgets &amp; rolling</button>
+    <button data-f="useful">Useful &amp; decor</button>
   </div>
   <div class="grid" id="grid">
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6966901" target="_blank" rel="noopener"><img loading="lazy" src="img/models/rocket-v2.jpg" alt=""><div><b>Rocket Passthrough V2</b><small>Spiral passthrough fidget</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6966752" target="_blank" rel="noopener"><img loading="lazy" src="img/models/traffic-cone.jpg" alt=""><div><b>Traffic Cone</b><small>Spiral passthrough fidget</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6915052" target="_blank" rel="noopener"><img loading="lazy" src="img/models/lighthouse.jpg" alt=""><div><b>Lighthouse Vortex</b><small>Spiral passthrough fidget</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6936684" target="_blank" rel="noopener"><img loading="lazy" src="img/models/boba-buddy.jpg" alt=""><div><b>Boba Buddy</b><small>Bubble tea fidget toy</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6935696" target="_blank" rel="noopener"><img loading="lazy" src="img/models/dodecagonal-pyramid.jpg" alt=""><div><b>Dodecagonal Pyramid</b><small>Impossible passthrough</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6876837" target="_blank" rel="noopener"><img loading="lazy" src="img/models/snowman.jpg" alt=""><div><b>Snowman</b><small>Spiral passthrough fidget</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6936659" target="_blank" rel="noopener"><img loading="lazy" src="img/models/bottle.jpg" alt=""><div><b>Impossible Bottle</b><small>No supports needed</small></div></a>
-    <a class="model" data-c="spiral" href="https://www.thingiverse.com/thing:6900678" target="_blank" rel="noopener"><img loading="lazy" src="img/models/square-pyramid.jpg" alt=""><div><b>Square Pyramid</b><small>Spiral passthrough fidget</small></div></a>
-    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/queen.jpg" alt=""><div><b>The Queen</b><small>Spiral passthrough fidget</small></div></div>
-    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/tallboi.jpg" alt=""><div><b>Tallboi</b><small>Spiral passthrough fidget</small></div></div>
-    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/hexagonal-pyramid.jpg" alt=""><div><b>Hexagonal Pyramid</b><small>Impossible passthrough</small></div></div>
-    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/jack-o-lantern.jpg" alt=""><div><b>Jack-o'-lantern</b><small>Spiral passthrough fidget</small></div></div>
-    <div class="model" data-c="spiral"><img loading="lazy" src="img/models/falcon-rocket.jpg" alt=""><div><b>Falcon Rocket</b><small>Spiral passthrough fidget</small></div></div>
-    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6913769" target="_blank" rel="noopener"><img loading="lazy" src="img/models/avocado.jpg" alt=""><div><b>GyrAvo</b><small>Avocado gyroscopic fidget</small></div></a>
-    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6909055" target="_blank" rel="noopener"><img loading="lazy" src="img/models/octocon.jpg" alt=""><div><b>Octocon</b><small>Geometric 3D puzzle game</small></div></a>
-    <a class="model" data-c="gyro" href="https://www.thingiverse.com/thing:6909055" target="_blank" rel="noopener"><img loading="lazy" src="img/models/octocon-hand.jpg" alt=""><div><b>Octocon in hand</b><small>Rolling puzzle mechanism</small></div></a>
-    <div class="model" data-c="decor"><img loading="lazy" src="img/models/paris-map.jpg" alt=""><div><b>Paris Cityscape</b><small>Multi-colour topography map</small></div></div>
-    <div class="model" data-c="decor"><img loading="lazy" src="img/models/usa-map.jpg" alt=""><div><b>USA Topography</b><small>Multi-colour relief map</small></div></div>
+    <article class="model" data-c="spiral"><a class="pic" href="https://makerworld.com/en/models/1181503" target="_blank" rel="noopener"><img loading="lazy" src="img/free/traffic-cone.jpg" alt="Traffic Cone"></a><div><b>Traffic Cone</b><small>Spiral passthrough fidget · 8.1k downloads</small><span class="get"><a href="https://makerworld.com/en/models/1181503" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="useful"><a class="pic" href="https://makerworld.com/en/models/982190" target="_blank" rel="noopener"><img loading="lazy" src="img/free/battery-butler.jpg" alt="Battery Butler"></a><div><b>Battery Butler</b><small>AA & AAA sorter and dispenser · 10.1k downloads</small><span class="get"><a href="https://makerworld.com/en/models/982190" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="spiral"><a class="pic" href="https://makerworld.com/en/models/1181463" target="_blank" rel="noopener"><img loading="lazy" src="img/free/rocket-v2.jpg" alt="Rocket V2"></a><div><b>Rocket V2</b><small>Spiral passthrough fidget · 3.5k downloads</small><span class="get"><a href="https://makerworld.com/en/models/1181463" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/1106950" target="_blank" rel="noopener"><img loading="lazy" src="img/free/gyro-ten.jpg" alt="Gyro Fidget, Ten Rings"></a><div><b>Gyro Fidget, Ten Rings</b><small>Print-in-place gyroscope · 1.7k downloads</small><span class="get"><a href="https://makerworld.com/en/models/1106950" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="spiral"><a class="pic" href="https://www.thingiverse.com/thing:6876837" target="_blank" rel="noopener"><img loading="lazy" src="img/models/snowman.jpg" alt="Snowman"></a><div><b>Snowman</b><small>Spiral passthrough fidget</small><span class="get"><a href="https://www.thingiverse.com/thing:6876837" target="_blank" rel="noopener">Thingiverse</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/1248479" target="_blank" rel="noopener"><img loading="lazy" src="img/free/dodecagonal-fractal.jpg" alt="Dodecagonal Fractal Fidget"></a><div><b>Dodecagonal Fractal Fidget</b><small>38 telescoping rings · 1.4k downloads</small><span class="get"><a href="https://makerworld.com/en/models/1248479" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="spiral"><a class="pic" href="https://makerworld.com/en/models/1181586" target="_blank" rel="noopener"><img loading="lazy" src="img/free/special-cone.jpg" alt="Special Cone"></a><div><b>Special Cone</b><small>Spiral passthrough fidget · 1.3k downloads</small><span class="get"><a href="https://makerworld.com/en/models/1181586" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/659288" target="_blank" rel="noopener"><img loading="lazy" src="img/free/star-eight.jpg" alt="Star Fidget, Eight Point"></a><div><b>Star Fidget, Eight Point</b><small>Print in place · 1k downloads</small><span class="get"><a href="https://makerworld.com/en/models/659288" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/1245541" target="_blank" rel="noopener"><img loading="lazy" src="img/free/mini-star-keychain.jpg" alt="Mini Star Fidget Keychain"></a><div><b>Mini Star Fidget Keychain</b><small>Pocket-size fidget star · 720 downloads</small><span class="get"><a href="https://makerworld.com/en/models/1245541" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/1195884" target="_blank" rel="noopener"><img loading="lazy" src="img/free/dodecagonal-15.jpg" alt="15 Ring Dodecagonal Fidget"></a><div><b>15 Ring Dodecagonal Fidget</b><small>Telescoping fidget · 526 downloads</small><span class="get"><a href="https://makerworld.com/en/models/1195884" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="useful"><a class="pic" href="https://makerworld.com/en/models/578663" target="_blank" rel="noopener"><img loading="lazy" src="img/free/usa-topo.jpg" alt="USA Topographic Map"></a><div><b>USA Topographic Map</b><small>Tiled 3D terrain map · 400 downloads</small><span class="get"><a href="https://makerworld.com/en/models/578663" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="spiral"><a class="pic" href="https://makerworld.com/en/models/1327777" target="_blank" rel="noopener"><img loading="lazy" src="img/free/pawn.jpg" alt="Pawn"></a><div><b>Pawn</b><small>Spiral passthrough fidget · 325 downloads</small><span class="get"><a href="https://makerworld.com/en/models/1327777" target="_blank" rel="noopener">MakerWorld</a><a href="https://www.thingiverse.com/thing:7003906" target="_blank" rel="noopener">Thingiverse</a><a href="https://cults3d.com/en/3d-model/game/pawn-spiral-passthrough-fidget-toy" target="_blank" rel="noopener">Cults</a></span></div></article>
+    <article class="model" data-c="useful"><a class="pic" href="https://makerworld.com/en/models/764439" target="_blank" rel="noopener"><img loading="lazy" src="img/free/xmas-led-lamp.jpg" alt="Christmas Tree LED Lamp"></a><div><b>Christmas Tree LED Lamp</b><small>Vase-mode lamp · 239 downloads</small><span class="get"><a href="https://makerworld.com/en/models/764439" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="useful"><a class="pic" href="https://makerworld.com/en/models/663398" target="_blank" rel="noopener"><img loading="lazy" src="img/free/heart-box.jpg" alt="Heart Hinging Box"></a><div><b>Heart Hinging Box</b><small>Print in place · 222 downloads</small><span class="get"><a href="https://makerworld.com/en/models/663398" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/967810" target="_blank" rel="noopener"><img loading="lazy" src="img/free/hexasphericon.jpg" alt="HexaSphericon Set"></a><div><b>HexaSphericon Set</b><small>Satisfying rolling shapes · 115 downloads</small><span class="get"><a href="https://makerworld.com/en/models/967810" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/725055" target="_blank" rel="noopener"><img loading="lazy" src="img/free/pumpkin.jpg" alt="Halloween Pumpkin Fidget"></a><div><b>Halloween Pumpkin Fidget</b><small>Various sizes · 115 downloads</small><span class="get"><a href="https://makerworld.com/en/models/725055" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+    <article class="model" data-c="fidget"><a class="pic" href="https://makerworld.com/en/models/982164" target="_blank" rel="noopener"><img loading="lazy" src="img/free/trisphericon.jpg" alt="Trisphericon"></a><div><b>Trisphericon</b><small>Rolling phenomenon · 140 downloads</small><span class="get"><a href="https://makerworld.com/en/models/982164" target="_blank" rel="noopener">MakerWorld</a></span></div></article>
+  </div>
+  <div class="profiles"><span>See every free model:</span>
+    <a class="btn" href="https://makerworld.com/en/@3DPRINTYBOY/upload" target="_blank" rel="noopener">MakerWorld</a>
+    <a class="btn" href="https://www.thingiverse.com/neilhaileydesign/designs" target="_blank" rel="noopener">Thingiverse</a>
+    <a class="btn" href="https://cults3d.com/en/users/neilhaileydesign/3d-models" target="_blank" rel="noopener">Cults3D</a>
+  </div>
+</div></section>
+
+<section id="members" class="members"><div class="wrap">
+  <div class="mhead">
+    <div>
+      <span class="eyebrow">Members library</span>
+      <h2>The full library, plus a license to sell prints</h2>
+      <p class="sub">Members get every model below, a new drop every month and the full design tools. Seller and Print Farm members can sell what they print.</p>
+    </div>
+    <div class="perks">
+      <div><b id="mcount">30+</b><span>models now</span></div>
+      <div><b>Monthly</b><span>new drops</span></div>
+      <div><b>From $5</b><span>a month</span></div>
+    </div>
+  </div>
+  <div class="grid locked" id="mgrid"></div>
+  <div class="btns center">
+    <a class="btn solid big" href="/patreon/?src=home-members">Join on Patreon →</a>
+    <a class="btn" href="/members/">Already a member? Log in</a>
   </div>
 </div></section>
 
@@ -179,7 +214,7 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
       <p>I'm a 3D designer obsessed with mechanisms that make people say “wait, how does that work?” — spiral passthroughs, gyroscopic rings, rolling sphericons and print-in-place toys.</p>
       <p>Every design is tested on real printers and tuned so it prints cleanly without supports. The tools on this site turn what I've learned into something anyone can use.</p>
       <div class="stats">
-        <div><b>30+</b><span>published models</span></div>
+        <div><b>80+</b><span>published models</span></div>
         <div><b>2</b><span>free design tools</span></div>
         <div><b>0</b><span>supports needed</span></div>
       </div>
@@ -193,7 +228,9 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
     <a href="/fidget-studio/">Fidget Studio</a>
     <a href="/spiral-studio/">Spiral Studio</a>
     <a href="/patreon/">Patreon</a>
-    <!-- Add your profiles here, e.g. <a href="https://www.thingiverse.com/YOURNAME/designs">Thingiverse</a> -->
+    <a href="https://makerworld.com/en/@3DPRINTYBOY/upload" rel="noopener">MakerWorld</a>
+    <a href="https://www.thingiverse.com/neilhaileydesign/designs" rel="noopener">Thingiverse</a>
+    <a href="https://cults3d.com/en/users/neilhaileydesign/3d-models" rel="noopener">Cults3D</a>
   </span>
 </div></footer>
 
@@ -203,6 +240,17 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('#grid .model').forEach(m=>m.hidden=!(b.dataset.f==='all'||m.dataset.c===b.dataset.f));
 });
+
+// Members library preview: newest models from the private library (covers only, files stay locked)
+fetch('/library.json').then(r=>r.json()).then(lib=>{
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+  const month=new Date().toISOString().slice(0,7)
+  // Newest first, but take one model per category in turn so the preview shows the range
+  const byCat={};for(const m of [...lib.models].sort((a,b)=>(b.added||'').localeCompare(a.added||''))){if(m.image.includes('apple-touch'))continue;(byCat[m.category]||=[]).push(m)}
+  const list=[];for(let i=0;list.length<lib.models.length&&i<40;i++)for(const c of Object.keys(byCat))if(byCat[c][i])list.push(byCat[c][i])
+  document.getElementById('mcount').textContent=lib.models.length
+  document.getElementById('mgrid').innerHTML=list.slice(0,12).map(m=>`<a class="model" href="/patreon/?src=home-${m.id}"><img loading="lazy" src="${m.image}" alt=""><span class="lock">🔒 Members</span>${(m.added||'')>=month?'<span class="new">New</span>':''}<div><b>${esc(m.title)}</b><small>${esc(m.category)}</small></div></a>`).join('')
+}).catch(()=>{})
 </script>
 </body>
 </html>

@@ -86,7 +86,7 @@ body = await (await me.onRequestGet({ request: new Request('https://nhd.test/api
 assert.equal(body.loggedIn, false)
 
 // 5. downloads: guests go to login, members get the file
-const file = 'traffic-cone-spiral-passthrough-fidget/traffic-cone-spiral-passthrough-fidget_files.zip'
+const file = 'traffic-cone-spiral-passthrough-fidget/traffic-cone-spiral-passthrough-fidget.zip'
 const get = c => files.onRequestGet({ request: new Request('https://nhd.test/files/' + file, { headers: c ? { Cookie: c } : {} }), env, params: { path: file.split('/') } })
 res = await get()
 assert.equal(res.status, 302); assert.match(res.headers.get('Location'), /^\/api\/login/)

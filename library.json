@@ -1,23 +1,695 @@
 {
-  "updated": "2026-12-18",
-  "plans": {
-    "public": "Anyone",
-    "maker": "Maker and up",
-    "seller": "Seller and up",
-    "farm": "Print Farm"
+ "updated": "2026-12-18",
+ "plans": {
+  "public": "Anyone",
+  "maker": "Maker and up",
+  "seller": "Seller and up",
+  "farm": "Print Farm"
+ },
+ "drops": {
+  "2025-03": "Easter collection",
+  "2025-04": "April 2025 drop",
+  "2025-05": "May 2025 drop"
+ },
+ "tools": [
+  {
+   "id": "fidget-studio",
+   "title": "Fidget Studio",
+   "url": "/fidget-studio/",
+   "image": "/img/fidget-studio.jpg",
+   "blurb": "Design nested-ring fidget stars in any shape and export print-ready STLs.",
+   "member": "Every shape, draw your own, image upload, commercial export"
   },
-  "models": [
+  {
+   "id": "spiral-studio",
+   "title": "Spiral Studio",
+   "url": "/spiral-studio/",
+   "image": "/img/spiral-studio.jpg",
+   "blurb": "Turn any silhouette into a support-free spiral passthrough fidget.",
+   "member": "Free for now; member features coming"
+  }
+ ],
+ "models": [
+  {
+   "id": "traffic-cone-spiral-passthrough-fidget",
+   "title": "Traffic Cone Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-02",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/traffic-cone-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
     {
-      "id": "traffic-cone-spiral-passthrough-fidget",
-      "title": "Traffic Cone Spiral Passthrough Fidget",
-      "category": "Spiral passthroughs",
-      "image": "/img/models/traffic-cone.jpg",
-      "added": "2025-03-03",
-      "welcome": true,
-      "plan": "maker",
-      "files": [
-        { "key": "traffic-cone-spiral-passthrough-fidget/traffic-cone-spiral-passthrough-fidget_files.zip", "label": "STL files", "size": "7.8 MB" }
-      ]
+     "key": "traffic-cone-spiral-passthrough-fidget/traffic-cone-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "8 MB"
     }
-  ]
+   ]
+  },
+  {
+   "id": "rocket-spiral-passthrough-fidget-v2",
+   "title": "Rocket Spiral Passthrough Fidget V2",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-01",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/rocket-spiral-passthrough-fidget-v2.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "rocket-spiral-passthrough-fidget-v2/rocket-spiral-passthrough-fidget-v2.zip",
+     "label": "All files (.zip)",
+     "size": "5 MB"
+    }
+   ]
+  },
+  {
+   "id": "spacex-falcon-spiral-passthrough-fidget",
+   "title": "Falcon Rocket Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-01",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/spacex-falcon-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "spacex-falcon-spiral-passthrough-fidget/spacex-falcon-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "16 MB"
+    }
+   ]
+  },
+  {
+   "id": "bottle-spiral-passthrough-fidget",
+   "title": "Bottle Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/bottle-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "bottle-spiral-passthrough-fidget/bottle-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "11 MB"
+    }
+   ]
+  },
+  {
+   "id": "dodecagonal-pyramid-spiral-passthrough-fidget",
+   "title": "Dodecagonal Pyramid Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/dodecagonal-pyramid-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "dodecagonal-pyramid-spiral-passthrough-fidget/dodecagonal-pyramid-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "30 MB"
+    }
+   ]
+  },
+  {
+   "id": "hexagonal-pyramid-spiral-passthrough-fidget",
+   "title": "Hexagonal Pyramid Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2024-10",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/hexagonal-pyramid-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf"
+   ],
+   "files": [
+    {
+     "key": "hexagonal-pyramid-spiral-passthrough-fidget/hexagonal-pyramid-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "8 MB"
+    }
+   ]
+  },
+  {
+   "id": "lighthouse-spiral-passthrough-fidget",
+   "title": "Lighthouse Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-01",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/lighthouse-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "lighthouse-spiral-passthrough-fidget/lighthouse-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "12 MB"
+    }
+   ]
+  },
+  {
+   "id": "queen-spiral-passthrough-fidget",
+   "title": "The Queen Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2024-10",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/queen-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf"
+   ],
+   "files": [
+    {
+     "key": "queen-spiral-passthrough-fidget/queen-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "4 MB"
+    }
+   ]
+  },
+  {
+   "id": "santa-hat-spiral-passthrough-fidget",
+   "title": "Santa Hat Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2024-12",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/santa-hat-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "santa-hat-spiral-passthrough-fidget/santa-hat-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "17 MB"
+    }
+   ]
+  },
+  {
+   "id": "snowman-spiral-passthrough-fidget",
+   "title": "Snowman Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/snowman-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "snowman-spiral-passthrough-fidget/snowman-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "18 MB"
+    }
+   ]
+  },
+  {
+   "id": "special-cone-spiral-passthrough-fidget",
+   "title": "Special Cone Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-02",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/special-cone-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "special-cone-spiral-passthrough-fidget/special-cone-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "4 MB"
+    }
+   ]
+  },
+  {
+   "id": "tallboi-spiral-passthrough-fidget",
+   "title": "Tallboi Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/tallboi-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "tallboi-spiral-passthrough-fidget/tallboi-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "7 MB"
+    }
+   ]
+  },
+  {
+   "id": "mini-spiral-passthrough-collection",
+   "title": "Mini & Micro Spiral Passthrough Collection",
+   "category": "Spiral passthroughs",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/mini-spiral-passthrough-collection.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "mini-spiral-passthrough-collection/mini-spiral-passthrough-collection.zip",
+     "label": "All files (.zip)",
+     "size": "70 MB"
+    }
+   ]
+  },
+  {
+   "id": "carrot-spiral-passthrough-fidget",
+   "title": "Cute Carrot Buddy Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": "2025-03",
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/carrot-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "carrot-spiral-passthrough-fidget/carrot-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "48 MB"
+    }
+   ]
+  },
+  {
+   "id": "easter-egg-spiral-passthrough-fidget",
+   "title": "Easter Egg Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": "2025-03",
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/easter-egg-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "easter-egg-spiral-passthrough-fidget/easter-egg-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "45 MB"
+    }
+   ]
+  },
+  {
+   "id": "easter-bunny-spiral-passthrough-fidget",
+   "title": "Easter Bunny Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": "2025-03",
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/easter-bunny-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "easter-bunny-spiral-passthrough-fidget/easter-bunny-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "39 MB"
+    }
+   ]
+  },
+  {
+   "id": "easter-bunny-fractal-fidgets",
+   "title": "Easter Bunny Fractal Fidgets",
+   "category": "Fidgets",
+   "drop": "2025-03",
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/easter-bunny-fractal-fidgets.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "easter-bunny-fractal-fidgets/easter-bunny-fractal-fidgets.zip",
+     "label": "All files (.zip)",
+     "size": "6 MB"
+    }
+   ]
+  },
+  {
+   "id": "prism-and-plush-lamp-collection",
+   "title": "Prism & Plush Lamp Collection",
+   "category": "Lamps & decor",
+   "drop": "2025-03",
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/prism-and-plush-lamp-collection.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "prism-and-plush-lamp-collection/prism-and-plush-lamp-collection.zip",
+     "label": "All files (.zip)",
+     "size": "25 MB"
+    }
+   ]
+  },
+  {
+   "id": "light-bulb-spiral-passthrough-fidget",
+   "title": "Light Bulb Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/light-bulb-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "light-bulb-spiral-passthrough-fidget/light-bulb-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "37 MB"
+    }
+   ]
+  },
+  {
+   "id": "corn-spiral-passthrough-fidget",
+   "title": "Corn on the Cob Spiral Passthrough Fidget",
+   "category": "Spiral passthroughs",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/corn-spiral-passthrough-fidget.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "corn-spiral-passthrough-fidget/corn-spiral-passthrough-fidget.zip",
+     "label": "All files (.zip)",
+     "size": "115 MB"
+    }
+   ]
+  },
+  {
+   "id": "fidget-star-15-point-38-rings",
+   "title": "Fidget Star: 15 Points, 38 Rings",
+   "category": "Fidgets",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/fidget-star-15-point-38-rings.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "fidget-star-15-point-38-rings/fidget-star-15-point-38-rings.zip",
+     "label": "All files (.zip)",
+     "size": "324 KB"
+    }
+   ]
+  },
+  {
+   "id": "ford-f150-kit",
+   "title": "Ford F-150 Kit Truck",
+   "category": "Kits & vehicles",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/ford-f150-kit.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "ford-f150-kit/ford-f150-kit.zip",
+     "label": "All files (.zip)",
+     "size": "727 KB"
+    }
+   ]
+  },
+  {
+   "id": "cybertruck-kit",
+   "title": "Cybertruck Kit Truck",
+   "category": "Kits & vehicles",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/cybertruck-kit.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "cybertruck-kit/cybertruck-kit.zip",
+     "label": "All files (.zip)",
+     "size": "1 MB"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-bee",
+   "title": "Minecraft Bee",
+   "category": "Pop culture",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/apple-touch-icon.png",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "minecraft-bee/minecraft-bee.zip",
+     "label": "All files (.zip)",
+     "size": "541 KB"
+    }
+   ]
+  },
+  {
+   "id": "mini-lightsabers",
+   "title": "Mini Lightsabers",
+   "category": "Pop culture",
+   "drop": "2025-04",
+   "added": "2025-04",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/mini-lightsabers.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "mini-lightsabers/mini-lightsabers.zip",
+     "label": "All files (.zip)",
+     "size": "1 MB"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-creeper",
+   "title": "Minecraft Creeper",
+   "category": "Pop culture",
+   "drop": "2025-05",
+   "added": "2025-05",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/minecraft-creeper.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "minecraft-creeper/minecraft-creeper.zip",
+     "label": "All files (.zip)",
+     "size": "5 MB"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-creeper-pencil-holder",
+   "title": "Minecraft Creeper Pencil Holder",
+   "category": "Pop culture",
+   "drop": "2025-05",
+   "added": "2025-05",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/minecraft-creeper-pencil-holder.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "minecraft-creeper-pencil-holder/minecraft-creeper-pencil-holder.zip",
+     "label": "All files (.zip)",
+     "size": "2 MB"
+    }
+   ]
+  },
+  {
+   "id": "finger-snowboard",
+   "title": "Finger Snowboard",
+   "category": "Gadgets & gifts",
+   "drop": null,
+   "added": "2025-02",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/apple-touch-icon.png",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "finger-snowboard/finger-snowboard.zip",
+     "label": "All files (.zip)",
+     "size": "2 MB"
+    }
+   ]
+  },
+  {
+   "id": "warp-pipe-magsafe-charger",
+   "title": "Warp Pipe MagSafe Charger",
+   "category": "Gadgets & gifts",
+   "drop": null,
+   "added": "2025-02",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/warp-pipe-magsafe-charger.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "warp-pipe-magsafe-charger/warp-pipe-magsafe-charger.zip",
+     "label": "All files (.zip)",
+     "size": "2 MB"
+    }
+   ]
+  },
+  {
+   "id": "simple-magsafe-dock",
+   "title": "Simple MagSafe Dock",
+   "category": "Gadgets & gifts",
+   "drop": null,
+   "added": "2025-02",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/apple-touch-icon.png",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "simple-magsafe-dock/simple-magsafe-dock.zip",
+     "label": "All files (.zip)",
+     "size": "474 KB"
+    }
+   ]
+  },
+  {
+   "id": "zorro-cat-mask",
+   "title": "Zorro Cat Mask & Hat",
+   "category": "Gadgets & gifts",
+   "drop": null,
+   "added": "2025-03",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/zorro-cat-mask.jpg",
+   "formats": [
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "zorro-cat-mask/zorro-cat-mask.zip",
+     "label": "All files (.zip)",
+     "size": "865 KB"
+    }
+   ]
+  },
+  {
+   "id": "united-states-topography-map",
+   "title": "United States Topography Map",
+   "category": "Maps",
+   "drop": null,
+   "added": "2024-08",
+   "plan": "maker",
+   "welcome": true,
+   "image": "/img/library/united-states-topography-map.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "united-states-topography-map/united-states-topography-map.zip",
+     "label": "All files (.zip)",
+     "size": "33 MB"
+    }
+   ]
+  }
+ ]
 }

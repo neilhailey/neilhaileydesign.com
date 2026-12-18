@@ -10,29 +10,42 @@
 :root{--ink:#1b1a24;--muted:#5f5d70;--line:#e7e4ee;--bg:#faf8f4;--accent:#ff5a36;--accent2:#6a43e6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 a{color:inherit}img{max-width:100%;display:block}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-nav{border-bottom:1px solid var(--line);background:#fff}nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+nav{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:750;text-decoration:none;font-size:18px}.brand img{width:34px;height:34px;border-radius:50%}
 #who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:650;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:650;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
 .btn.solid{background:var(--ink);color:#fff}.btn.small{padding:7px 13px;font-size:13px}
-header{padding:44px 0 18px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3px;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 6px}
-.banner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin:18px 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:36px 0 8px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0}
+.banner{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin:18px 0 0;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .banner b{font-size:17px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-.tools button{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
-.tools button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:40px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 18px}
+.tabs button{font:inherit;font-weight:650;font-size:15px;padding:10px 16px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--accent)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.bar button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+.bar button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#q{margin-left:auto;font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:30px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:16px;letter-spacing:-.2px}.card small{color:var(--muted)}
-.card .dl{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#eee}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16px;letter-spacing:-.2px;line-height:1.3}.card small{color:var(--muted)}
+.card .dl{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:6px}
 .lock{font-size:13px;color:var(--muted)}
-.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#f1eefb;color:var(--accent2);align-self:flex-start}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#f1eefb;color:var(--accent2)}
+.pill.new{background:#ffe9e3;color:var(--accent)}
+.drop{margin:8px 0 34px}.drop h2{font-size:24px;letter-spacing:-.6px;margin:0 0 4px}.drop p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:30px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.tool img{aspect-ratio:16/9;object-fit:cover;object-position:top left;border-bottom:1px solid var(--line)}
+.tool .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}.tool h3{margin:0;font-size:20px}.tool p{margin:0;color:var(--muted);font-size:15px}
+.tool .ok{font-size:13px;font-weight:650;color:#178a45}.tool .no{font-size:13px;font-weight:650;color:var(--muted)}
 #license{display:none;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:30px;margin:10px 0 40px}
 #license h2{margin:0 0 8px}#license p{margin:6px 0;color:var(--muted)}
-@media print{nav,header,.banner,.tools,.grid,#printbtn{display:none!important}#license{display:block!important;border:none}}
+[hidden]{display:none!important}
+@media(max-width:640px){#q{margin-left:0;min-width:0;width:100%}}
+@media print{nav,header,.banner,.tabs,.bar,.grid,.tools,#drops,#printbtn{display:none!important}#license{display:block!important;border:none}}
 </style>
 </head>
 <body>
@@ -43,8 +56,10 @@ header{padding:44px 0 18px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3
 <div class="banner" id="banner" hidden></div>
 </header>
 <main class="wrap">
-<div class="tools" id="filters"></div>
-<div class="grid" id="grid"></div>
+<div class="tabs" id="tabs"><button data-tab="library" class="on">All models</button><button data-tab="drops">Monthly drops</button><button data-tab="tools">Design tools</button><button data-tab="license" id="tab-license" hidden>Your license</button></div>
+<section id="library"><div class="bar" id="filters"><input id="q" type="search" placeholder="Search models"></div><div class="grid" id="grid"></div></section>
+<section id="drops" hidden></section>
+<section id="tools" hidden><div class="tools" id="toolgrid"></div></section>
 <section id="license">
 <h2>Commercial license</h2>
 <p><b id="lic-name"></b> holds a <b id="lic-plan"></b> membership with Neil Hailey Design, checked with Patreon on <b id="lic-date"></b>.</p>
@@ -56,56 +71,76 @@ header{padding:44px 0 18px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3
 import { membership, PLAN_NAMES, loginUrl, JOIN_URL } from '/js/membership.js'
 const $ = id => document.getElementById(id)
 const RANK = { none: 0, public: 0, free: 1, maker: 2, seller: 3, legacy: 3, farm: 4 }
-const [me, lib] = await Promise.all([membership(), fetch('/library.json').then(r => r.json())])
+const [me, lib] = await Promise.all([membership(), fetch('/library.json', { cache: 'no-cache' }).then(r => r.json())])
 const params = new URLSearchParams(location.search)
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const today = new Date().toISOString().slice(0, 10)
+const thisMonth = today.slice(0, 7)
+const monthName = ym => new Date(ym + '-15').toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+// Print Farm members see a model early; everyone else once early_until has passed.
+const need = m => (m.early_until && today < m.early_until ? 'farm' : m.plan || 'maker')
 
 $('who').innerHTML = me.loggedIn
-  ? `<span>${escape(me.name)} · <b>${PLAN_NAMES[me.plan] || me.plan}</b></span><a class="btn small" href="/api/logout">Log out</a>`
+  ? `<span>${esc(me.name)} · <b>${PLAN_NAMES[me.plan] || me.plan}</b></span><a class="btn small" href="/api/logout">Log out</a>`
   : `<a class="btn small solid" href="${loginUrl()}">Log in with Patreon</a>`
 
-function escape(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]) }
-
 const banner = $('banner')
-if (!me.loggedIn) {
-  banner.hidden = false
-  banner.innerHTML = `<div><b>Members, log in with your Patreon account.</b><br><span class="lock">Not a member yet? Join to unlock every download, the design tools and a license to sell prints.</span></div><div style="display:flex;gap:8px"><a class="btn solid" href="${loginUrl()}">Log in with Patreon</a><a class="btn" href="${JOIN_URL}">Join</a></div>`
-} else if (RANK[me.plan] < RANK.maker) {
-  banner.hidden = false
-  banner.innerHTML = `<div><b>Your Patreon account isn't on a paid plan for this library${params.get('need') ? ' yet' : ''}.</b><br><span class="lock">Just joined? It can take a minute for Patreon to confirm. Then log out and back in.</span></div><a class="btn solid" href="${JOIN_URL}">See plans</a>`
-} else if (params.get('need') && RANK[me.plan] < RANK[params.get('need')]) {
-  banner.hidden = false
-  banner.innerHTML = `<div><b>That download needs the ${lib.plans[params.get('need')] || params.get('need')} plan.</b></div><a class="btn solid" href="${JOIN_URL}">Upgrade on Patreon</a>`
-}
+const show = html => { banner.hidden = false; banner.innerHTML = html }
+if (!me.loggedIn) show(`<div><b>Members, log in with your Patreon account.</b><br><span class="lock">Not a member yet? Join to unlock all ${lib.models.length} models, every monthly drop, the design tools and a license to sell prints.</span></div><div style="display:flex;gap:8px"><a class="btn solid" href="${loginUrl()}">Log in with Patreon</a><a class="btn" href="${JOIN_URL}?src=members">Join</a></div>`)
+else if (RANK[me.plan] < RANK.maker) show(`<div><b>Your Patreon account isn't on a paid plan yet.</b><br><span class="lock">Just joined? It can take a minute for Patreon to confirm. Then log out and back in.</span></div><a class="btn solid" href="${JOIN_URL}?src=members">See plans</a>`)
+else if (params.get('need') && RANK[me.plan] < RANK[params.get('need')]) show(`<div><b>That download needs the ${lib.plans[params.get('need')] || params.get('need')} plan.</b></div><a class="btn solid" href="${JOIN_URL}?src=upgrade">Upgrade on Patreon</a>`)
 
+function card(m) {
+  const n = need(m), open = RANK[me.plan] >= RANK[n]
+  const isNew = m.added >= thisMonth || (m.drop && m.drop >= thisMonth)
+  const pills = [isNew && '<span class="pill new">New</span>', m.early_until && today < m.early_until && `<span class="pill">Early access until ${esc(m.early_until)}</span>`].filter(Boolean).join('')
+  const files = (m.files || []).map(f => open
+    ? `<a class="btn small solid" href="/files/${f.key}">Download · ${esc(f.size || '')}</a>`
+    : `<span class="lock">🔒 ${lib.plans[n] || n}</span>`).join('')
+  return `<article class="card"><img src="${m.image}" alt="" loading="lazy"><div class="b">${pills ? `<div class="pills">${pills}</div>` : ''}<h3>${esc(m.title)}</h3><small>${esc(m.category)} · ${(m.formats || []).join(', ').toUpperCase()}</small><div class="dl">${files || '<span class="lock">Coming soon</span>'}</div></div></article>`
+}
+const newest = (a, b) => (b.added || '').localeCompare(a.added || '') || a.title.localeCompare(b.title)
+
+// All models
+const cats = ['All', ...[...new Set(lib.models.map(m => m.category))].sort()]
+let filter = 'All'
+for (const c of cats) { const b = document.createElement('button'); b.textContent = c; b.onclick = () => { filter = c; draw() }; $('filters').insertBefore(b, $('q')) }
+$('q').oninput = draw
+function draw() {
+  for (const b of $('filters').querySelectorAll('button')) b.classList.toggle('on', b.textContent === filter)
+  const q = $('q').value.trim().toLowerCase()
+  const list = lib.models.filter(m => (filter === 'All' || m.category === filter) && (!q || (m.title + ' ' + m.category).toLowerCase().includes(q))).sort(newest)
+  $('grid').innerHTML = list.map(card).join('') || '<p class="lock">No models match.</p>'
+}
+draw()
+
+// Monthly drops, newest first. Models without a drop month form the founding collection.
+const groups = {}
+for (const m of lib.models) (groups[m.drop || 'founding'] ||= []).push(m)
+const order = Object.keys(groups).filter(k => k !== 'founding').sort().reverse().concat(groups.founding ? ['founding'] : [])
+$('drops').innerHTML = order.map(k => `<div class="drop"><h2>${k === 'founding' ? 'Founding collection' : monthName(k)}</h2><p>${k === 'founding' ? 'The original library: where the spiral passthroughs began.' : esc(lib.drops?.[k] || '')} · ${groups[k].length} models</p><div class="grid">${groups[k].sort(newest).map(card).join('')}</div></div>`).join('')
+
+// Design tools
+$('toolgrid').innerHTML = (lib.tools || []).map(t => `<a class="tool" href="${t.url}"><img src="${t.image}" alt=""><div class="b"><h3>${esc(t.title)}</h3><p>${esc(t.blurb)}</p><span class="${me.features.premiumTools ? 'ok' : 'no'}">${me.features.premiumTools ? '✓ Unlocked: ' : '🔒 Members: '}${esc(t.member)}</span></div></a>`).join('')
+
+// Seller license
 if (me.features.commercial) {
-  $('license').style.display = 'block'
+  $('tab-license').hidden = false
   $('lic-name').textContent = me.name
   $('lic-plan').textContent = PLAN_NAMES[me.plan] || me.plan
   $('lic-date').textContent = new Date().toLocaleDateString(undefined, { dateStyle: 'long' })
   $('lic-limit').textContent = me.features.farm ? ', in any quantity' : ', made by the holder or their own small business'
 }
 
-const cats = ['All', 'Welcome pack', ...new Set(lib.models.map(m => m.category))]
-let filter = 'All'
-for (const c of cats) {
-  const b = document.createElement('button'); b.textContent = c
-  b.onclick = () => { filter = c; draw() }
-  $('filters').append(b)
+// Tabs (remembered in the URL hash so links like /members/#drops work)
+function tab(name) {
+  if (!['library', 'drops', 'tools', 'license'].includes(name) || (name === 'license' && !me.features.commercial)) name = 'library'
+  for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.tab === name)
+  $('library').hidden = name !== 'library'; $('drops').hidden = name !== 'drops'; $('tools').hidden = name !== 'tools'
+  $('license').style.display = name === 'license' ? 'block' : 'none'
 }
-function draw() {
-  for (const b of $('filters').children) b.classList.toggle('on', b.textContent === filter)
-  const list = lib.models
-    .filter(m => filter === 'All' || (filter === 'Welcome pack' ? m.welcome : m.category === filter))
-    .sort((a, b) => (b.added || '').localeCompare(a.added || ''))
-  $('grid').innerHTML = list.map(m => {
-    const open = RANK[me.plan] >= RANK[m.plan || 'maker']
-    const files = (m.files || []).map(f => open
-      ? `<a class="btn small solid" href="/files/${f.key}">Download ${escape(f.label)}${f.size ? ' · ' + f.size : ''}</a>`
-      : `<span class="lock">🔒 ${lib.plans[m.plan || 'maker']}</span>`).join('')
-    return `<article class="card"><img src="${m.image}" alt="" loading="lazy"><div class="b">${m.welcome ? '<span class="pill">Welcome pack</span>' : ''}<h3>${escape(m.title)}</h3><small>${escape(m.category)}</small><div class="dl">${files || '<span class="lock">Coming soon</span>'}</div></div></article>`
-  }).join('') || '<p class="lock">Nothing here yet.</p>'
-}
-draw()
+for (const b of $('tabs').children) b.onclick = () => { history.replaceState(null, '', '#' + b.dataset.tab); tab(b.dataset.tab) }
+tab(location.hash.slice(1))
 </script>
 </body>
 </html>
