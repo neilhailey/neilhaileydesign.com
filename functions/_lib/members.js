@@ -33,12 +33,14 @@ export const rank = plan => PLANS.indexOf(plan === 'legacy' ? 'seller' : plan)
 export const features = plan => FEATURES[plan === 'legacy' ? 'seller' : plan] || {}
 
 const patreon = env => env.PATREON_BASE || 'https://www.patreon.com'
+// Values pasted into the dashboard often carry a trailing newline; Patreon rejects them, so trim.
+export const clean = v => String(v ?? '').trim()
 const enc = new TextEncoder()
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
 
 async function hmac(secret, text) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const key = await crypto.subtle.importKey('raw', enc.encode(clean(secret)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
   return b64(await crypto.subtle.sign('HMAC', key, enc.encode(text)))
 }
 
@@ -48,7 +50,7 @@ export async function sign(env, data) {
 }
 
 export async function unsign(env, token) {
-  if (!token || !env.SESSION_SECRET) return null
+  if (!token || !clean(env.SESSION_SECRET)) return null
   const [body, sig] = token.split('.')
   if (!body || !sig || (await hmac(env.SESSION_SECRET, body)) !== sig) return null
   try { return JSON.parse(new TextDecoder().decode(unb64(body))) } catch { return null }
@@ -70,7 +72,7 @@ export async function tokens(env, params) {
   const res = await fetch(patreon(env) + '/api/oauth2/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_id: env.PATREON_CLIENT_ID, client_secret: env.PATREON_CLIENT_SECRET, ...params }),
+    body: new URLSearchParams({ client_id: clean(env.PATREON_CLIENT_ID), client_secret: clean(env.PATREON_CLIENT_SECRET), ...params }),
   })
   if (!res.ok) throw new Error('Patreon token request failed: ' + res.status)
   return res.json()

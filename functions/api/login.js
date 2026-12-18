@@ -1,4 +1,4 @@
-import { redirectUri, setCookie } from '../_lib/members.js'
+import { clean, redirectUri, setCookie } from '../_lib/members.js'
 
 // Send the visitor to Patreon to approve "Log in with Patreon", then back to /api/callback.
 export async function onRequestGet({ request, env }) {
@@ -8,7 +8,7 @@ export async function onRequestGet({ request, env }) {
   const auth = new URL((env.PATREON_BASE || 'https://www.patreon.com') + '/oauth2/authorize')
   auth.search = new URLSearchParams({
     response_type: 'code',
-    client_id: env.PATREON_CLIENT_ID,
+    client_id: clean(env.PATREON_CLIENT_ID),
     redirect_uri: redirectUri(request),
     scope: 'identity identity.memberships',
     state,

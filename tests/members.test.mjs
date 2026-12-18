@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 
 const kv = new Map()
 const env = {
-  PATREON_CLIENT_ID: 'cid', PATREON_CLIENT_SECRET: 'secret', PATREON_CAMPAIGN_ID: '777', SESSION_SECRET: 'test-secret',
+  PATREON_CLIENT_ID: 'cid\n', PATREON_CLIENT_SECRET: 'secret\n', PATREON_CAMPAIGN_ID: '777', SESSION_SECRET: 'test-secret',
   CREATOR_USER_IDS: 'neil', PATREON_BASE: 'https://patreon.test',
   MEMBERS: { get: async k => kv.get(k) ?? null, put: async (k, v) => void kv.set(k, v) },
   LIBRARY: { get: async k => (k.endsWith('.zip') ? { body: 'ZIPDATA', httpMetadata: { contentType: 'application/zip' } } : null) },
@@ -113,3 +113,7 @@ body = await (await me.onRequestGet({ request: new Request('https://nhd.test/api
 assert.deepEqual([body.plan, body.features.commercial], ['seller', true])
 
 console.log('members: all tests passed')
+// Keys pasted with a trailing newline still work
+res = await login.onRequestGet({ request: new Request('https://nhd.test/api/login'), env })
+assert.equal(new URL(res.headers.get('Location')).searchParams.get('client_id'), 'cid')
+console.log('trim: ok')
