@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://neilhaileydesign.com/</loc></url>
-<url><loc>https://neilhaileydesign.com/fidget-studio/</loc></url>
-<url><loc>https://neilhaileydesign.com/spiral-studio/</loc></url>
-<url><loc>https://neilhaileydesign.com/patreon/</loc></url>
+<url><loc>https://neilhaileydesign.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
+<url><loc>https://neilhaileydesign.com/3d-printable-fidgets/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+<url><loc>https://neilhaileydesign.com/spiral-passthrough-fidget/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+<url><loc>https://neilhaileydesign.com/sell-3d-prints/</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+<url><loc>https://neilhaileydesign.com/fidget-studio/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+<url><loc>https://neilhaileydesign.com/spiral-studio/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+<url><loc>https://neilhaileydesign.com/patreon/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 </urlset>
