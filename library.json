@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "plans": {
   "public": "Anyone",
   "maker": "Maker and up",
@@ -9,7 +9,8 @@
  "drops": {
   "2025-03": "Easter collection",
   "2025-04": "April 2025 drop",
-  "2025-05": "May 2025 drop"
+  "2025-05": "May 2025 drop",
+  "2027-01": "The Comeback Collection"
  },
  "tools": [
   {
@@ -48,7 +49,9 @@
      "label": "All files (.zip)",
      "size": "8 MB"
     }
-   ]
+   ],
+   "popular": 1,
+   "video": "/img/motion/traffic-cone-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "rocket-spiral-passthrough-fidget-v2",
@@ -68,7 +71,9 @@
      "label": "All files (.zip)",
      "size": "5 MB"
     }
-   ]
+   ],
+   "popular": 5,
+   "video": "/img/motion/rocket-spiral-passthrough-fidget-v2.mp4"
   },
   {
    "id": "spacex-falcon-spiral-passthrough-fidget",
@@ -89,7 +94,9 @@
      "label": "All files (.zip)",
      "size": "16 MB"
     }
-   ]
+   ],
+   "popular": 6,
+   "video": "/img/motion/spacex-falcon-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "bottle-spiral-passthrough-fidget",
@@ -110,7 +117,9 @@
      "label": "All files (.zip)",
      "size": "11 MB"
     }
-   ]
+   ],
+   "popular": 16,
+   "video": "/img/motion/bottle-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "dodecagonal-pyramid-spiral-passthrough-fidget",
@@ -131,7 +140,9 @@
      "label": "All files (.zip)",
      "size": "30 MB"
     }
-   ]
+   ],
+   "popular": 8,
+   "video": "/img/motion/dodecagonal-pyramid-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "hexagonal-pyramid-spiral-passthrough-fidget",
@@ -151,7 +162,9 @@
      "label": "All files (.zip)",
      "size": "8 MB"
     }
-   ]
+   ],
+   "popular": 10,
+   "video": "/img/motion/hexagonal-pyramid-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "lighthouse-spiral-passthrough-fidget",
@@ -172,7 +185,8 @@
      "label": "All files (.zip)",
      "size": "12 MB"
     }
-   ]
+   ],
+   "popular": 15
   },
   {
    "id": "queen-spiral-passthrough-fidget",
@@ -192,7 +206,8 @@
      "label": "All files (.zip)",
      "size": "4 MB"
     }
-   ]
+   ],
+   "popular": 23
   },
   {
    "id": "santa-hat-spiral-passthrough-fidget",
@@ -213,7 +228,8 @@
      "label": "All files (.zip)",
      "size": "17 MB"
     }
-   ]
+   ],
+   "popular": 13
   },
   {
    "id": "snowman-spiral-passthrough-fidget",
@@ -234,7 +250,8 @@
      "label": "All files (.zip)",
      "size": "18 MB"
     }
-   ]
+   ],
+   "popular": 4
   },
   {
    "id": "special-cone-spiral-passthrough-fidget",
@@ -254,7 +271,9 @@
      "label": "All files (.zip)",
      "size": "4 MB"
     }
-   ]
+   ],
+   "popular": 7,
+   "video": "/img/motion/special-cone-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "tallboi-spiral-passthrough-fidget",
@@ -275,7 +294,8 @@
      "label": "All files (.zip)",
      "size": "7 MB"
     }
-   ]
+   ],
+   "popular": 24
   },
   {
    "id": "mini-spiral-passthrough-collection",
@@ -295,7 +315,8 @@
      "label": "All files (.zip)",
      "size": "70 MB"
     }
-   ]
+   ],
+   "popular": 14
   },
   {
    "id": "carrot-spiral-passthrough-fidget",
@@ -316,7 +337,8 @@
      "label": "All files (.zip)",
      "size": "48 MB"
     }
-   ]
+   ],
+   "popular": 19
   },
   {
    "id": "easter-egg-spiral-passthrough-fidget",
@@ -337,7 +359,8 @@
      "label": "All files (.zip)",
      "size": "45 MB"
     }
-   ]
+   ],
+   "popular": 21
   },
   {
    "id": "easter-bunny-spiral-passthrough-fidget",
@@ -358,7 +381,8 @@
      "label": "All files (.zip)",
      "size": "39 MB"
     }
-   ]
+   ],
+   "popular": 22
   },
   {
    "id": "easter-bunny-fractal-fidgets",
@@ -379,7 +403,9 @@
      "label": "All files (.zip)",
      "size": "6 MB"
     }
-   ]
+   ],
+   "popular": 11,
+   "video": "/img/motion/easter-bunny-fractal-fidgets.mp4"
   },
   {
    "id": "prism-and-plush-lamp-collection",
@@ -399,7 +425,9 @@
      "label": "All files (.zip)",
      "size": "25 MB"
     }
-   ]
+   ],
+   "popular": 18,
+   "video": "/img/motion/prism-and-plush-lamp-collection.mp4"
   },
   {
    "id": "light-bulb-spiral-passthrough-fidget",
@@ -420,7 +448,8 @@
      "label": "All files (.zip)",
      "size": "37 MB"
     }
-   ]
+   ],
+   "popular": 20
   },
   {
    "id": "corn-spiral-passthrough-fidget",
@@ -441,7 +470,9 @@
      "label": "All files (.zip)",
      "size": "115 MB"
     }
-   ]
+   ],
+   "popular": 12,
+   "video": "/img/motion/corn-spiral-passthrough-fidget.mp4"
   },
   {
    "id": "fidget-star-15-point-38-rings",
@@ -462,7 +493,8 @@
      "label": "All files (.zip)",
      "size": "324 KB"
     }
-   ]
+   ],
+   "popular": 2
   },
   {
    "id": "ford-f150-kit",
@@ -483,7 +515,8 @@
      "label": "All files (.zip)",
      "size": "727 KB"
     }
-   ]
+   ],
+   "popular": 30
   },
   {
    "id": "cybertruck-kit",
@@ -504,7 +537,8 @@
      "label": "All files (.zip)",
      "size": "1 MB"
     }
-   ]
+   ],
+   "popular": 29
   },
   {
    "id": "minecraft-bee",
@@ -514,7 +548,7 @@
    "added": "2025-04",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/library/_placeholder.jpg",
+   "image": "/img/library/minecraft-bee.jpg",
    "formats": [
     "3mf",
     "stl"
@@ -525,7 +559,9 @@
      "label": "All files (.zip)",
      "size": "541 KB"
     }
-   ]
+   ],
+   "popular": 25,
+   "video": "/img/motion/minecraft-bee.mp4"
   },
   {
    "id": "mini-lightsabers",
@@ -545,7 +581,9 @@
      "label": "All files (.zip)",
      "size": "1 MB"
     }
-   ]
+   ],
+   "popular": 3,
+   "video": "/img/motion/mini-lightsabers.mp4"
   },
   {
    "id": "minecraft-creeper",
@@ -566,7 +604,9 @@
      "label": "All files (.zip)",
      "size": "5 MB"
     }
-   ]
+   ],
+   "popular": 17,
+   "video": "/img/motion/minecraft-creeper.mp4"
   },
   {
    "id": "minecraft-creeper-pencil-holder",
@@ -587,7 +627,8 @@
      "label": "All files (.zip)",
      "size": "2 MB"
     }
-   ]
+   ],
+   "popular": 28
   },
   {
    "id": "finger-snowboard",
@@ -597,7 +638,7 @@
    "added": "2025-02",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/library/_placeholder.jpg",
+   "image": "/img/library/finger-snowboard.jpg",
    "formats": [
     "stl"
    ],
@@ -607,7 +648,9 @@
      "label": "All files (.zip)",
      "size": "2 MB"
     }
-   ]
+   ],
+   "popular": 32,
+   "render": true
   },
   {
    "id": "warp-pipe-magsafe-charger",
@@ -628,7 +671,8 @@
      "label": "All files (.zip)",
      "size": "2 MB"
     }
-   ]
+   ],
+   "popular": 27
   },
   {
    "id": "simple-magsafe-dock",
@@ -638,7 +682,7 @@
    "added": "2025-02",
    "plan": "maker",
    "welcome": true,
-   "image": "/img/library/_placeholder.jpg",
+   "image": "/img/library/simple-magsafe-dock.jpg",
    "formats": [
     "stl"
    ],
@@ -648,7 +692,9 @@
      "label": "All files (.zip)",
      "size": "474 KB"
     }
-   ]
+   ],
+   "popular": 33,
+   "render": true
   },
   {
    "id": "zorro-cat-mask",
@@ -668,7 +714,8 @@
      "label": "All files (.zip)",
      "size": "865 KB"
     }
-   ]
+   ],
+   "popular": 31
   },
   {
    "id": "united-states-topography-map",
@@ -689,7 +736,32 @@
      "label": "All files (.zip)",
      "size": "33 MB"
     }
-   ]
+   ],
+   "popular": 26
+  },
+  {
+   "id": "fractal-fidget-face",
+   "title": "Fractal Fidget Face",
+   "category": "Fidgets",
+   "drop": "2027-01",
+   "added": "2027-01",
+   "plan": "maker",
+   "welcome": false,
+   "image": "/img/library/fractal-fidget-face.jpg",
+   "formats": [
+    "3mf",
+    "stl"
+   ],
+   "files": [
+    {
+     "key": "fractal-fidget-face/fractal-fidget-face.zip",
+     "label": "All files (.zip)",
+     "size": "142 KB"
+    }
+   ],
+   "early_until": "2027-01-01",
+   "description": "A face whose two eyes are telescoping ring fidgets. Prints flat in one piece. Four sizes: 6, 10, 13 and 15 rings, plus a ready-to-print Bambu Studio project for the 10-ring version.",
+   "popular": 9
   }
  ]
 }

@@ -8,7 +8,9 @@ export async function onRequestGet({ request, env, params }) {
   if (!item) return new Response('Not found', { status: 404 })
 
   const { session, refreshed } = await current(env, request)
-  const need = item.plan || 'maker'
+  // Early access: until early_until (YYYY-MM-DD), only Print Farm members can download the model.
+  const today = new Date().toISOString().slice(0, 10)
+  const need = item.early_until && today < item.early_until ? 'farm' : item.plan || 'maker'
   if (need !== 'public' && (!session || rank(session.plan) < rank(need))) {
     const back = '/members/?need=' + need + '&model=' + encodeURIComponent(item.id)
     return new Response(null, { status: 302, headers: { Location: session ? back : '/api/login?next=' + encodeURIComponent(back) } })

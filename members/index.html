@@ -28,7 +28,7 @@ header{padding:36px 0 8px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3p
 #q{margin-left:auto;font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);min-width:220px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:30px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#eee}
+.card img,.card video{aspect-ratio:4/3;object-fit:cover;width:100%;display:block;background:#eee}.card .rnd{font-size:12px;color:var(--muted)}
 .card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:16px;letter-spacing:-.2px;line-height:1.3}.card small{color:var(--muted)}
 .card .dl{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:6px}
@@ -68,7 +68,8 @@ header{padding:36px 0 8px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.3p
 </section>
 </main>
 <script type="module">
-import { membership, PLAN_NAMES, loginUrl, JOIN_URL } from '/js/membership.js'
+import { membership, PLAN_NAMES, loginUrl, JOIN_URL } from '/js/membership.js?v=2'
+import { motion } from '/js/motion.js?v=1'
 const $ = id => document.getElementById(id)
 const RANK = { none: 0, public: 0, free: 1, maker: 2, seller: 3, legacy: 3, farm: 4 }
 const [me, lib] = await Promise.all([membership(), fetch('/library.json', { cache: 'no-cache' }).then(r => r.json())])
@@ -97,7 +98,7 @@ function card(m) {
   const files = (m.files || []).map(f => open
     ? `<a class="btn small solid" href="/files/${f.key}">Download · ${esc(f.size || '')}</a>`
     : `<span class="lock">🔒 ${lib.plans[n] || n}</span>`).join('')
-  return `<article class="card"><img src="${m.image}" alt="" loading="lazy"><div class="b">${pills ? `<div class="pills">${pills}</div>` : ''}<h3>${esc(m.title)}</h3><small>${esc(m.category)} · ${(m.formats || []).join(', ').toUpperCase()}</small><div class="dl">${files || '<span class="lock">Coming soon</span>'}</div></div></article>`
+  return `<article class="card"><img src="${m.image}"${m.video ? ` data-video="${m.video}"` : ''} alt="${esc(m.title)}" loading="lazy"><div class="b">${pills ? `<div class="pills">${pills}</div>` : ''}<h3>${esc(m.title)}</h3><small>${esc(m.category)} · ${(m.formats || []).join(', ').toUpperCase()}${m.render ? ' · <span class="rnd">3D render, photo coming</span>' : ''}</small><div class="dl">${files || '<span class="lock">Coming soon</span>'}</div></div></article>`
 }
 const newest = (a, b) => (b.added || '').localeCompare(a.added || '') || a.title.localeCompare(b.title)
 
@@ -111,6 +112,7 @@ function draw() {
   const q = $('q').value.trim().toLowerCase()
   const list = lib.models.filter(m => (filter === 'All' || m.category === filter) && (!q || (m.title + ' ' + m.category).toLowerCase().includes(q))).sort(newest)
   $('grid').innerHTML = list.map(card).join('') || '<p class="lock">No models match.</p>'
+  motion($('grid'))
 }
 draw()
 
@@ -119,6 +121,7 @@ const groups = {}
 for (const m of lib.models) (groups[m.drop || 'founding'] ||= []).push(m)
 const order = Object.keys(groups).filter(k => k !== 'founding').sort().reverse().concat(groups.founding ? ['founding'] : [])
 $('drops').innerHTML = order.map(k => `<div class="drop"><h2>${k === 'founding' ? 'Founding collection' : monthName(k)}</h2><p>${k === 'founding' ? 'The original library: where the spiral passthroughs began.' : esc(lib.drops?.[k] || '')} · ${groups[k].length} models</p><div class="grid">${groups[k].sort(newest).map(card).join('')}</div></div>`).join('')
+motion($('drops'))
 
 // Design tools
 $('toolgrid').innerHTML = (lib.tools || []).map(t => `<a class="tool" href="${t.url}"><img src="${t.image}" alt=""><div class="b"><h3>${esc(t.title)}</h3><p>${esc(t.blurb)}</p><span class="${me.features.premiumTools ? 'ok' : 'no'}">${me.features.premiumTools ? '✓ Unlocked: ' : '🔒 Members: '}${esc(t.member)}</span></div></a>`).join('')

@@ -95,6 +95,17 @@ assert.equal(res.status, 200); assert.equal(await res.text(), 'ZIPDATA')
 res = await files.onRequestGet({ request: new Request('https://nhd.test/files/nope.zip', { headers: { Cookie: session } }), env, params: { path: ['nope.zip'] } })
 assert.equal(res.status, 404)
 
+// 5b. early access: before early_until only Print Farm can download, then everyone on the plan
+{
+  const early = { models: [{ id: 'e', plan: 'maker', early_until: '2999-01-01', files: [{ key: 'e/e.zip' }] }, { id: 'o', plan: 'maker', early_until: '2000-01-01', files: [{ key: 'o/o.zip' }] }] }
+  const envE = { ...env, ASSETS: { fetch: async () => new Response(JSON.stringify(early)) }, LIBRARY: { get: async () => ({ body: 'ZIPDATA', httpMetadata: {} }) } }
+  const dl = (key, c) => files.onRequestGet({ request: new Request('https://nhd.test/files/' + key, { headers: { Cookie: c } }), env: envE, params: { path: key.split('/') } })
+  assert.equal((await dl('e/e.zip', session)).status, 302, 'maker waits for early access to end')
+  assert.equal((await dl('o/o.zip', session)).status, 200, 'after early_until the maker can download')
+  const farm = 'nhd_s=' + encodeURIComponent(await sign(env, { uid: 'f', plan: 'farm', tiers: ['Print Farm'], chk: Date.now(), exp: Date.now() + 864e5 }))
+  assert.equal((await dl('e/e.zip', farm)).status, 200, 'Print Farm downloads early')
+}
+
 // 6. after 6 hours the plan is re-checked with Patreon: a cancellation removes access
 const [, value] = session.split('=')
 const old = await unsign(env, decodeURIComponent(value))
