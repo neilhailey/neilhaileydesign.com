@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id)
 // Membership: every design feature is free. On neilhaileydesign.com, downloading the STL needs a paid plan (ask the members service).
 // Anywhere else (local copy) everything is unlocked.
 let me={loggedIn:false,plan:'local',features:{library:true,premiumTools:true,commercial:true}},site
-try{site=await import('/js/membership.js');me=await site.membership()}catch{}
+try{site=await import('/js/membership.js?v=2');me=await site.membership()}catch{}
 const premium=()=>true
 const paid=()=>!!me.features.library
 const FREE_GROUP='Classic'
