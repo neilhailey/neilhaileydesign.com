@@ -39,7 +39,7 @@ const enc = new TextEncoder()
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))
 
-async function hmac(secret, text) {
+export async function hmac(secret, text) {
   const key = await crypto.subtle.importKey('raw', enc.encode(clean(secret)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
   return b64(await crypto.subtle.sign('HMAC', key, enc.encode(text)))
 }

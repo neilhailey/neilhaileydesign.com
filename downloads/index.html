@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download report · Neil Hailey Design</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/img/apple-touch-icon.png">
+<style>
+:root{--ink:#1b1a24;--muted:#5f5d70;--line:#e7e4ee;--bg:#faf8f4;--accent:#ff5a36;--warn:#b42318;--ok:#067647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 60px}h1{font-size:34px;letter-spacing:-1px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.tile b{display:block;font-size:30px;letter-spacing:-.5px}.tile span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;background:#fcfbf9}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.flag{color:var(--warn);font-weight:650}.ok{color:var(--ok);font-weight:650}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1;min-width:240px;font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px}
+.btn{font:inherit;font-weight:650;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}#drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:12px;cursor:pointer}
+#drop.over{border-color:var(--accent);color:var(--ink)}#result{margin-top:12px;white-space:pre-line}.muted{color:var(--muted)}.bar{display:inline-block;height:9px;background:var(--accent);border-radius:4px;vertical-align:middle}
+.hidden{display:none}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Download report</h1>
+<p class="sub">Model downloads from Fidget Studio and Spiral Studio, and how many people hit the paywall. Only you can see this page.</p>
+<div id="gate" class="box hidden"><p id="gate-msg"></p><a class="btn solid" href="/api/login?next=/downloads/">Log in with Patreon</a></div>
+<div id="report" class="hidden">
+ <div class="row" style="margin-bottom:12px"><span class="muted">Period</span><button class="btn" data-days="7">7 days</button><button class="btn" data-days="30">30 days</button><button class="btn" data-days="90">90 days</button></div>
+ <div class="tiles" id="tiles"></div>
+ <h2>Check a file</h2>
+ <div class="box">
+  <p class="muted" style="margin-top:0">Found a model online, or someone sent you one? Drop it here. Every paid download from the tools since December 22, 2026 carries a code. The file stays on your computer: only the code is sent to check it.</p>
+  <div class="row"><input type="text" id="code" placeholder="Or paste a code, for example NHD1-20261222-abcdef-Ab3xY9"><button class="btn solid" id="check">Check code</button></div>
+  <div id="drop">Drop an STL, 3MF or ZIP here, or click to choose<input type="file" id="file" accept=".stl,.3mf,.zip" hidden></div>
+  <div id="result"></div>
+ </div>
+ <h2>Members to look at</h2><div id="members"></div>
+ <h2>By day</h2><div id="daily"></div>
+ <h2>Latest downloads</h2><div id="recent"></div>
+ <p class="muted" style="margin-top:28px">How to read this: a member flagged here may be sharing their account or files. A file with no code didn't come through a paid download from the tools. Files from the members library aren't stamped yet. Paywall hits count once per tool per browser session per day.</p>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const toolName={'fidget-studio':'Fidget Studio','spiral-studio':'Spiral Studio'}
+const fmtDay=d=>new Date(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)+'T12:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric'})
+const fmtTime=t=>t?new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''
+const table=(head,rows)=>rows.length?'<table><tr>'+head.map(h=>'<th'+(h[1]?' class="n"':'')+'>'+h[0]+'</th>').join('')+'</tr>'+rows.join('')+'</table>':'<p class="muted">Nothing yet.</p>'
+
+async function load(days){
+ for(const b of document.querySelectorAll('[data-days]'))b.classList.toggle('solid',+b.dataset.days===days)
+ const r=await fetch('/api/downloads?days='+days,{credentials:'same-origin'})
+ if(r.status===403){const d=await r.json().catch(()=>({}));$('gate').classList.remove('hidden');$('report').classList.add('hidden');$('gate-msg').textContent=d.loggedIn?'This report is only for Neil. You are logged in with a different Patreon account.':'Log in with your Patreon creator account to see the report.';return}
+ const d=await r.json();$('report').classList.remove('hidden')
+ const total=d.daily.reduce((s,x)=>s+x.downloads,0),hits=d.daily.reduce((s,x)=>s+x.paywall,0),flagged=d.members.filter(m=>m.flag).length
+ $('tiles').innerHTML=[[total,'paid downloads'],[d.members.length,'members downloading'],[hits,'paywall hits (people who wanted a file but had no paid plan)'],[flagged,'members flagged']].map(([n,l],i)=>'<div class="tile"><b'+(i==3&&n?' class="flag"':'')+'>'+n.toLocaleString()+'</b><span>'+l+' · last '+d.days+' days</span></div>').join('')
+ $('members').innerHTML=table([['Member'],['Plan'],['Downloads',1],['Most in a day',1],['Tools'],['Check']],d.members.map(m=>'<tr><td>'+esc(m.name)+'</td><td>'+esc(m.plan)+'</td><td class="n">'+m.downloads+'</td><td class="n">'+m.maxDay+'</td><td>'+Object.entries(m.tools).map(([t,n])=>esc(toolName[t]||t)+' '+n).join(', ')+'</td><td>'+(m.flag?'<span class="flag">'+esc(m.flag)+'</span>':'<span class="ok">Normal</span>')+'</td></tr>'))+'<p class="muted">Flagged when a member downloads more than '+d.limits.perDay+' files in one day or more than '+d.limits.perPeriod+' in the period.</p>'
+ const max=Math.max(1,...d.daily.map(x=>Math.max(x.downloads,x.paywall)))
+ $('daily').innerHTML=table([['Day'],['Paid downloads',1],[''],['Paywall hits',1],[''],['By tool']],d.daily.filter(x=>x.downloads||x.paywall).map(x=>'<tr><td>'+fmtDay(x.date)+'</td><td class="n">'+x.downloads+'</td><td><span class="bar" style="width:'+(x.downloads/max*120)+'px"></span></td><td class="n">'+x.paywall+'</td><td><span class="bar" style="background:#c9c3d9;width:'+(x.paywall/max*120)+'px"></span></td><td class="muted">'+Object.entries(x.byTool).map(([t,v])=>esc(toolName[t]||t)+': '+v.downloads+' downloads, '+v.paywall+' paywall').join(' · ')+'</td></tr>'))
+ $('recent').innerHTML=table([['When'],['Member'],['Plan'],['Tool'],['File']],d.recent.map(x=>'<tr><td>'+fmtTime(x.at)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.plan)+'</td><td>'+esc(toolName[x.tool]||x.tool)+'</td><td class="muted">'+esc(x.item)+'</td></tr>'))
+}
+for(const b of document.querySelectorAll('[data-days]'))b.onclick=()=>load(+b.dataset.days)
+
+// Find download codes inside a file, opening ZIP and 3MF archives (and archives inside them) in the browser.
+const CODE=/NHD1-\d{8}-[a-z2-9]{6}-[A-Za-z0-9]{6}/g
+const text=bytes=>{let s='';for(let i=0;i<bytes.length;i+=65536)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+65536));return s}
+async function inflate(bytes){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+async function unzip(b){
+ const v=new DataView(b.buffer,b.byteOffset,b.byteLength),out=[]
+ let e=-1;for(let i=b.length-22;i>=Math.max(0,b.length-66000);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)return out
+ let p=v.getUint32(e+16,true);const n=v.getUint16(e+10,true)
+ for(let k=0;k<n&&v.getUint32(p,true)===0x02014b50;k++){
+  const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),off=v.getUint32(p+42,true)
+  const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl
+  const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),raw=b.subarray(start,start+size)
+  try{out.push([name,method===8?await inflate(raw):method===0?raw:new Uint8Array()])}catch{}
+ }
+ return out
+}
+async function codesIn(name,bytes,depth=0,found=[]){
+ if(/\.(zip|3mf)$/i.test(name)&&depth<3){for(const [n,b] of await unzip(bytes))await codesIn(n,b,depth+1,found)}
+ else if(/\.stl$/i.test(name)){for(const m of text(bytes.subarray(0,80)).matchAll(CODE))found.push([name,m[0]])}
+ else for(const m of text(bytes).matchAll(CODE))found.push([name,m[0]])
+ return found
+}
+async function checkCode(code){
+ const r=await fetch('/api/check-code?code='+encodeURIComponent(code),{credentials:'same-origin'}),d=await r.json()
+ if(!d.found)return 'No download code in that text.'
+ if(!d.valid)return '⚠️ '+d.code+' is fake or edited: this site never made it.'
+ if(!d.recorded)return d.code+' is a real code, but its download record is missing.'
+ return '✅ '+d.code+'\nDownloaded by '+d.name+' ('+d.plan+') on '+fmtTime(d.at)+' from '+(toolName[d.tool]||d.tool)+': '+d.item
+}
+$('check').onclick=async()=>{$('result').textContent='Checking…';$('result').textContent=await checkCode($('code').value)}
+async function checkFile(file){
+ $('result').textContent='Reading '+file.name+'…'
+ const found=await codesIn(file.name,new Uint8Array(await file.arrayBuffer()))
+ const codes=[...new Set(found.map(f=>f[1]))]
+ if(!codes.length){$('result').textContent='No download code in '+file.name+'.\nIt didn\'t come from a paid download in the tools, or it was downloaded before December 22, 2026, or someone removed the code (it can be removed by editing the file).';return}
+ const lines=[];for(const c of codes)lines.push(await checkCode(c))
+ $('result').textContent=file.name+': '+codes.length+' code'+(codes.length>1?'s':'')+' found\n\n'+lines.join('\n\n')
+}
+const drop=$('drop');drop.onclick=()=>$('file').click();$('file').onchange=e=>e.target.files[0]&&checkFile(e.target.files[0])
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over')
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');e.dataTransfer.files[0]&&checkFile(e.dataTransfer.files[0])}
+load(30)
+</script>
+</body></html>

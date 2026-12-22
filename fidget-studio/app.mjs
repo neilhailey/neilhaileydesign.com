@@ -197,7 +197,12 @@ canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){turn+=e.movementX*.009;tilt=Math.min(Math.PI,Math.max(0,tilt+e.movementY*.009));buttons();render()}}
 $('reset').onclick=()=>{play(false);showGroup('Classic');v={...defaults};shape='Star';palette=0;mode();update()}
 $('guide').onclick=()=>$('help').showModal()
-$('download').onclick=()=>{if(!paid())return unlock('Downloading the STL is for paid members. Designing is free, so keep playing as long as you like.');let biz=me.features.commercial,header=biz?'Neil Hailey Design - commercial license: '+(me.name||'member'):'Neil Hailey Design - personal use only, no selling'
+const PAYWALL='Downloading the STL is for paid members. Designing is free, so keep playing as long as you like.'
+$('download').onclick=async()=>{if(!paid())return unlock(PAYWALL)
+ // On the site, each paid download gets a code that goes first in the STL header, so shared files can be traced.
+ let code=''
+ if(site?.downloadCode){let r=await site.downloadCode('fidget-studio',shape+' · '+parts.length+' rings · '+v.size+' mm');if(r.denied){me={...me,features:{}};return unlock(PAYWALL)}code=r.code||''}
+ let biz=me.features.commercial,header=(code?code+' ':'')+(biz?'Neil Hailey Design - commercial license: '+(me.name||'member'):'Neil Hailey Design - personal use only, no selling')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(parts,header)],{type:'model/stl'}));a.download='Fidget-'+shape+'-'+parts.length+'rings-'+v.size+'mm'+(biz?'':'-personal-use')+'.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 let pad=$('pad'),c=pad.getContext('2d'),points=[]
 function clear(){points=[];c.clearRect(0,0,420,420);c.fillStyle='#b5adce';c.fillRect(206,209,9,2);c.fillRect(209,206,2,9);$('error').textContent=''}
@@ -221,6 +226,7 @@ $('file').onchange=async e=>{
  }catch{alert('Choose a PNG, JPEG or WebP with one clear silhouette on a plain or transparent background.')}
 }
 function unlock(why){
+ site?.paywallHit?.('fidget-studio')
  $('unlock-why').textContent=why
  $('unlock-login').href=site?site.loginUrl():'/api/login'
  $('unlock-login').hidden=me.loggedIn

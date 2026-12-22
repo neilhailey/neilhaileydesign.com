@@ -29,3 +29,23 @@ export function badge(me) {
   }
   return a
 }
+
+// Ask for a download code before saving a model file. { code } for paid members, { denied: true } if the
+// server says no paid plan, {} if the service is unreachable (the download goes ahead without a code).
+export async function downloadCode(tool, item) {
+  try {
+    const r = await fetch('/api/download', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool, item }) })
+    if (r.status === 403) return { denied: true }
+    return r.ok ? await r.json() : {}
+  } catch { return {} }
+}
+
+// Count a paywall hit, at most once per tool per browser session per day.
+export function paywallHit(tool) {
+  try {
+    const key = 'nhd-pw-' + tool + '-' + new Date().toISOString().slice(0, 10)
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, '1')
+    fetch('/api/paywall', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool }) }).catch(() => {})
+  } catch {}
+}
