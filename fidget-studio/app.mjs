@@ -2,10 +2,12 @@ import {groups,controls} from './presets.mjs'
 import * as T from './three.module.js'
 import {outline,trace,model,stl} from './model.mjs'
 const $=id=>document.getElementById(id)
-// Membership: on neilhaileydesign.com, ask the members service. Anywhere else (local copy) everything is unlocked.
-let me={loggedIn:false,plan:'local',features:{premiumTools:true,commercial:true}},site
+// Membership: every design feature is free. On neilhaileydesign.com, downloading the STL needs a paid plan (ask the members service).
+// Anywhere else (local copy) everything is unlocked.
+let me={loggedIn:false,plan:'local',features:{library:true,premiumTools:true,commercial:true}},site
 try{site=await import('/js/membership.js');me=await site.membership()}catch{}
-const premium=()=>!!me.features.premiumTools
+const premium=()=>true
+const paid=()=>!!me.features.library
 const FREE_GROUP='Classic'
 const svg=body=>'<svg viewBox="0 0 24 24">'+body+'</svg>'
 for(let [id,d] of Object.entries({guide:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',download:'M12 3V15M7 10L12 15 17 10M3 15V20H21V15',draw:'M4 15L16 3Q18 1 21 5L8 19 3 20Z M14 5L18 9M12 21H22',upload:'M12 16V3M6 9L12 3 18 9M3 15V21H21V15',reset:'M4 4V10H10M4 10A8 8 0 1 1 5 17',play:'M7 4.5V19.5L19 12Z',angle:'M12 2L22 7.5V17L12 22 2 17V7.5ZM2 7.5L12 13 22 7.5M12 13V22',topview:'M4 4H20V20H4Z',minus:'M5 12H19',plus:'M5 12H19M12 5V19',fit:'M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15'}))$(id).insertAdjacentHTML('afterbegin',svg('<path d="'+d+'"/>'))
@@ -195,7 +197,7 @@ canvas.onpointermove=e=>{
  if(canvas.hasPointerCapture(e.pointerId)){turn+=e.movementX*.009;tilt=Math.min(Math.PI,Math.max(0,tilt+e.movementY*.009));buttons();render()}}
 $('reset').onclick=()=>{play(false);showGroup('Classic');v={...defaults};shape='Star';palette=0;mode();update()}
 $('guide').onclick=()=>$('help').showModal()
-$('download').onclick=()=>{let biz=me.features.commercial,header=biz?'Neil Hailey Design - commercial license: '+(me.name||'member'):'Neil Hailey Design - personal use only, no selling'
+$('download').onclick=()=>{if(!paid())return unlock('Downloading the STL is for paid members. Designing is free, so keep playing as long as you like.');let biz=me.features.commercial,header=biz?'Neil Hailey Design - commercial license: '+(me.name||'member'):'Neil Hailey Design - personal use only, no selling'
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(parts,header)],{type:'model/stl'}));a.download='Fidget-'+shape+'-'+parts.length+'rings-'+v.size+'mm'+(biz?'':'-personal-use')+'.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 let pad=$('pad'),c=pad.getContext('2d'),points=[]
 function clear(){points=[];c.clearRect(0,0,420,420);c.fillStyle='#b5adce';c.fillRect(206,209,9,2);c.fillRect(209,206,2,9);$('error').textContent=''}
@@ -225,5 +227,5 @@ function unlock(why){
  $('unlock').showModal()
 }
 if(site){let b=site.badge(me);b.style.marginLeft='auto';$('guide').style.marginLeft='0';$('guide').before(b)}
-$('license-note').textContent=me.features.commercial?'Your membership includes a commercial license: you may sell prints of designs made here.':'Free downloads are for personal use. Selling prints needs a Seller membership.'
+$('license-note').textContent=me.features.commercial?'Your membership includes a commercial license: you may sell prints of designs made here.':paid()?'Your downloads are for personal use. Selling prints needs a Seller membership.':'Designing is free. Downloading the STL needs a paid membership, and selling prints needs a Seller membership.'
 update();new ResizeObserver(render).observe(canvas)
